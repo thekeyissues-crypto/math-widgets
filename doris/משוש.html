@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משולש שווה שוקיים — לומדים ומתרגלים</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef5fc;
+      --primary: #1d6fa5;
+      --primary-dark: #14537d;
+      --primary-light: #d9ecfa;
+      --accent: #0f8b8d;
+      --success: #1f8a5b;
+      --success-bg: #e7f7ef;
+      --warning: #c86d1f;
+      --warning-bg: #fff3e6;
+      --error: #c0392b;
+      --error-bg: #fdecea;
+      --text: #1f2937;
+      --text-muted: #52606d;
+      --border: #d5e2ee;
+      --shadow: 0 8px 24px rgba(29, 111, 165, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      padding-bottom: 60px;
+    }
+
+    .math, .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 600;
+      color: #164863;
+      background: #f0f6fb;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* Clickable Glossary Terms */
+    .term {
+      border-bottom: 2px dashed var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .term:hover, .term:focus {
+      background-color: var(--primary-light);
+      outline: none;
+    }
+
+    /* Tooltip */
+    #fr-tooltip {
+      position: fixed;
+      z-index: 9999;
+      background: #102a43;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(16, 42, 67, 0.25);
+      max-width: 280px;
+      display: none;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      pointer-events: auto;
+    }
+
+    #fr-tooltip .tt-he {
+      font-size: 0.85rem;
+      color: #bcccdc;
+      margin-bottom: 3px;
+    }
+
+    #fr-tooltip .tt-fr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffd166;
+      text-align: left;
+    }
+
+    #fr-tooltip .tt-close {
+      position: absolute;
+      top: 4px;
+      left: 8px;
+      background: transparent;
+      border: none;
+      color: #9fb3c8;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px;
+    }
+
+    /* Sticky Header & Progress */
+    .top-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .site-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 120px;
+      height: 8px;
+      background: var(--primary-light);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 940px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Tip Banner */
+    .tip-banner {
+      background: linear-gradient(135deg, #e6f4ff 0%, #eef9f7 100%);
+      border: 1.5px solid #9ecae8;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .tip-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #103b59;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 120px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #164863;
+      margin: 18px 0 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .mini-card strong {
+      color: var(--primary-dark);
+    }
+
+    /* Highlight Boxes */
+    .info-box {
+      background: #f0f7fc;
+      border-right: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+
+    .warning-box {
+      background: var(--warning-bg);
+      border-right: 4px solid var(--warning);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      color: #5c310b;
+    }
+
+    .success-box {
+      background: var(--success-bg);
+      border-right: 4px solid var(--success);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      color: #134e35;
+    }
+
+    /* Micro-learning block */
+    .lesson-step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      margin: 18px 0;
+      background: #fcfdff;
+    }
+
+    .lesson-step-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-warning {
+      background: var(--warning-bg);
+      color: #934a0c;
+      border: 1px solid #f3c497;
+    }
+
+    .btn-warning:hover {
+      background: #ffe6cc;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Inputs & Quiz Options */
+    .quiz-box {
+      background: #f8fbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #16324f;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f2f8fd;
+    }
+
+    .num-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .num-input {
+      width: 110px;
+      padding: 9px 12px;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      font-family: inherit;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7dfbf;
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid #f1b5af;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--warning-bg);
+      color: #6a380d;
+      border: 1px solid #f3c497;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .solution-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #eef6ff;
+      color: #163d5c;
+      border: 1px solid #b8d8f8;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Applet Controls */
+    .applet-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .applet-wrap {
+        grid-template-columns: 1fr;
+      }
+      .section-card {
+        padding: 18px 14px;
+      }
+    }
+
+    .controls-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+    }
+
+    .special-status {
+      background: #e7f7ef;
+      color: #145a32;
+      border: 1px solid #a7dfbf;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Reflection Quote */
+    .reflection-quote {
+      background: linear-gradient(135deg, #f0f6fc, #e9f5f3);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .section-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    ul.clean-list {
+      padding-right: 22px;
+      margin: 10px 0;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating French Translation Tooltip -->
+  <div id="fr-tooltip" role="tooltip" aria-live="polite">
+    <button type="button" class="tt-close" id="tt-close" aria-label="סגירה">×</button>
+    <div class="tt-he" id="tt-he"></div>
+    <div class="tt-fr" id="tt-fr" dir="ltr"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="site-title">📐 משולש שווה שוקיים — לומדים ומתרגלים</div>
+        <div class="progress-wrap">
+          <span id="progress-label">חלק 1 מתוך 5</span>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="ניווט בין חלקי הדף">
+        <button type="button" class="nav-btn active" data-target="sec-1">1. מושגי יסוד ופתיח</button>
+        <button type="button" class="nav-btn" data-target="sec-2">2. הקנייה מדורגת</button>
+        <button type="button" class="nav-btn" data-target="sec-3">3. יישומון אינטראקטיבי</button>
+        <button type="button" class="nav-btn" data-target="sec-4">4. תרגול אינטראקטיבי</button>
+        <button type="button" class="nav-btn" data-target="sec-5">5. סיכום ורפלקציה</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Prominent French Translation Tip -->
+    <div class="tip-banner">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        טיפ: אפשר ללחוץ על כל מילה מסומנת בקו מקווקו כדי לראות את התרגום שלה לצרפתית!
+      </div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- PART 1: Basics & Curiosity Hook       -->
+    <!-- ===================================== -->
+    <section id="sec-1" class="section-card">
+      <span class="section-badge">חלק 1 מתוך 5</span>
+      <h2>מושגי יסוד ופתיח מעורר סקרנות</h2>
+      <p>
+        לפני שמתחילים ללמוד לעומק על <span class="term" data-key="isosceles">משולש שווה שוקיים</span>,
+        בואו נרענן בקצרה כמה מילים חשובות במתמטיקה שכבר פגשת.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>משולש:</strong> צורה עם 3 <span class="term" data-key="side">צלעות</span>, 3 <span class="term" data-key="vertex">קודקודים</span> ו-3 <span class="term" data-key="angle">זוויות</span>.
+        </div>
+        <div class="mini-card">
+          <strong><span class="term" data-key="sum_angles">סכום זוויות במשולש</span>:</strong> תמיד <span class="term" data-key="equal">שווה</span> ל-<span class="math">180°</span>.
+        </div>
+        <div class="mini-card">
+          <strong><span class="term" data-key="altitude">גובה</span>:</strong> קטע שיוצא מ<span class="term" data-key="vertex">קודקוד</span> אל הצלע שמולו והוא <span class="term" data-key="perpendicular">מאונך</span> לה (יוצר <span class="term" data-key="angle">זווית</span> ישרה של <span class="math">90°</span>).
+        </div>
+        <div class="mini-card">
+          <strong><span class="term" data-key="median">תיכון</span>:</strong> קטע שיוצא מ<span class="term" data-key="vertex">קודקוד</span> אל <span class="term" data-key="midpoint">אמצע קטע</span> (אמצע הצלע שמולו).
+        </div>
+        <div class="mini-card">
+          <strong><span class="term" data-key="bisector">חוצה זווית</span>:</strong> קטע שמחלק <span class="term" data-key="angle">זווית</span> לשתי זוויות שוות.
+        </div>
+        <div class="mini-card">
+          <strong><span class="term" data-key="right_triangle">משולש ישר זווית</span>:</strong> משולש שיש בו זווית אחת של <span class="math">90°</span>.
+        </div>
+      </div>
+
+      <h3>🔍 עוצרים רגע וחושבים: מהחיים האמיתיים</h3>
+      <div class="info-box">
+        <p>
+          הסתכלי על <strong>גג של בית</strong>, <strong>קולב בגדים</strong> או <strong>תמרור אזהרה</strong> בצורת משולש.
+          בדרך כלל, שתי הצלעות שבאלכסון הן באותו אורך בדיוק, והצלע התחתונה שוכבת בצורה מאוזנת.
+        </p>
+        <p><strong>שאלה למחשבה:</strong> אם שתי הצלעות של קולב בגדים שוות זו לזו, מה לדעתך אפשר להגיד על שתי הזוויות שליד הצלע התחתונה? האם הן שוות זו לזו?</p>
+        <button type="button" class="btn btn-primary" id="btn-reveal-hook">לחצי לגילוי התשובה</button>
+        <div id="hook-answer" class="success-box" style="display:none; margin-top:12px;">
+          כן! בדיוק! בגלל שהצורה סימטרית ושתי הצלעות (<span class="term" data-key="legs">השוקיים</span>) שוות זו לזו,
+          גם שתי הזוויות שבתחתית (<span class="term" data-key="base_angles">זוויות הבסיס</span>) שוות בדיוק זו לזו.
+          למשולש המיוחד הזה קוראים <span class="term" data-key="isosceles">משולש שווה שוקיים</span>!
+        </div>
+      </div>
+
+      <div class="section-nav-footer">
+        <span></span>
+        <button type="button" class="btn btn-primary nav-jump" data-target="sec-2">המשך להקנייה מדורגת ⬅</button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- PART 2: Step-by-step Instruction      -->
+    <!-- ===================================== -->
+    <section id="sec-2" class="section-card">
+      <span class="section-badge">חלק 2 מתוך 5</span>
+      <h2>הקנייה מדורגת</h2>
+
+      <!-- Step A -->
+      <div class="lesson-step">
+        <div class="lesson-step-title">מקטע א': איך בנוי משולש שווה שוקיים?</div>
+        <p>
+          <span class="term" data-key="isosceles">משולש שווה שוקיים</span> הוא משולש שיש לו שתי <span class="term" data-key="side">צלעות</span> שוות זו לזו.
+          במשולש <span class="math">ABC</span> שבאיור, מתקיים <span class="math">AB = AC</span>.
+        </p>
+        <ul class="clean-list">
+          <li>שתי הצלעות השוות נקראות <strong><span class="term" data-key="legs">שוקיים</span></strong> (<span class="math">AB</span> ו-<span class="math">AC</span>).</li>
+          <li>הצלע השלישית נקראת <strong><span class="term" data-key="base">בסיס</span></strong> (<span class="math">BC</span>).</li>
+          <li>הזווית שנמצאת בין שתי השוקיים נקראת <strong><span class="term" data-key="apex_angle">זווית ראש</span></strong> (<span class="math">∠A</span>).</li>
+          <li>שתי הזוויות שליד הבסיס נקראות <strong><span class="term" data-key="base_angles">זוויות בסיס</span></strong> (<span class="math">∠B</span> ו-<span class="math">∠C</span>).</li>
+        </ul>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 380 230" width="380" height="230" aria-label="איור משולש שווה שוקיים ABC">
+            <!-- Triangle -->
+            <polygon points="190,30 70,190 310,190" fill="#eef6fc" stroke="#1d6fa5" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Equal side tick marks -->
+            <line x1="122" y1="106" x2="138" y2="116" stroke="#c86d1f" stroke-width="3"/>
+            <line x1="242" y1="116" x2="258" y2="106" stroke="#c86d1f" stroke-width="3"/>
+            <!-- Base angle arcs -->
+            <path d="M 97 190 A 27 27 0 0 0 86 168" fill="none" stroke="#1f8a5b" stroke-width="2.5"/>
+            <path d="M 283 190 A 27 27 0 0 1 294 168" fill="none" stroke="#1f8a5b" stroke-width="2.5"/>
+            <!-- Apex angle arc -->
+            <path d="M 173 53 A 28 28 0 0 0 207 53" fill="none" stroke="#1d6fa5" stroke-width="2.5"/>
+            <!-- Labels -->
+            <text x="190" y="20" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">A</text>
+            <text x="55" y="200" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">B</text>
+            <text x="325" y="200" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">C</text>
+            <text x="108" y="98" text-anchor="end" font-size="14" font-weight="bold" fill="#c86d1f">שוק</text>
+            <text x="272" y="98" text-anchor="start" font-size="14" font-weight="bold" fill="#c86d1f">שוק</text>
+            <text x="190" y="214" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d6fa5">בסיס (BC)</text>
+            <text x="190" y="72" text-anchor="middle" font-size="12" fill="#1d6fa5">זווית ראש</text>
+            <text x="115" y="178" text-anchor="start" font-size="12" fill="#1f8a5b">זווית בסיס</text>
+            <text x="265" y="178" text-anchor="end" font-size="12" fill="#1f8a5b">זווית בסיס</text>
+          </svg>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">בדיקת הבנה א': במשולש שווה שוקיים <span class="math">DEF</span> נתון ש-<span class="math">DE = DF</span>. איזו צלע היא הבסיס?</div>
+          <div class="options-list">
+            <label class="option-label"><input type="radio" name="checkA" value="DE"> <span class="math">DE</span></label>
+            <label class="option-label"><input type="radio" name="checkA" value="DF"> <span class="math">DF</span></label>
+            <label class="option-label"><input type="radio" name="checkA" value="EF"> <span class="math">EF</span></label>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="checkSimpleRadio('checkA', 'EF', 'fb-checkA', 'כל הכבוד! בגלל ש-DE ו-DF הן השוקיים השוות, הצלע השלישית EF היא הבסיס.', 'נסי שוב: השוקיים הן הצלעות השוות (DE ו-DF). הבסיס הוא הצלע השלישית.')">בדיקה</button>
+          <div id="fb-checkA" class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- Step B -->
+      <div class="lesson-step">
+        <div class="lesson-step-title">מקטע ב': תכונת זוויות הבסיס והמשפט ההפוך</div>
+        <div class="info-box">
+          <p><strong>המשפט:</strong> ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span>, <strong><span class="term" data-key="base_angles">זוויות הבסיס</span> שוות זו לזו</strong>. (אם <span class="math">AB = AC</span> אז <span class="math">∠B = ∠C</span>).</p>
+          <p><strong>המשפט ההפוך:</strong> אם במשולש יש שתי זוויות שוות, אז המשולש הוא שווה שוקיים, והצלעות שמולן שוות זו לזו.</p>
+        </div>
+
+        <h3>✏️ דוגמה פתורה עם <span class="term" data-key="justification">נימוק</span>:</h3>
+        <p>במשולש שווה שוקיים <span class="math">ABC</span> (<span class="math">AB = AC</span>), <span class="term" data-key="apex_angle">זווית הראש</span> היא <span class="math">∠A = 40°</span>. מצאי את זוויות הבסיס <span class="math">∠B</span> ו-<span class="math">∠C</span>.</p>
+        <ul class="clean-list">
+          <li>שלב 1: <span class="math">∠B + ∠C = 180° - 40° = 140°</span> (<span class="term" data-key="justification">נימוק</span>: <span class="term" data-key="sum_angles">סכום זוויות במשולש</span> הוא <span class="math">180°</span>).</li>
+          <li>שלב 2: <span class="math">∠B = ∠C</span> (<span class="term" data-key="justification">נימוק</span>: ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span>, <span class="term" data-key="base_angles">זוויות הבסיס</span> שוות).</li>
+          <li>שלב 3: <span class="math">∠B = ∠C = 140° ÷ 2 = 70°</span>.</li>
+        </ul>
+
+        <div class="quiz-box">
+          <div class="quiz-question">תרגול קצר ב': במשולש שווה שוקיים <span class="term" data-key="apex_angle">זווית הראש</span> היא <span class="math">100°</span>. כמה מעלות שווה כל <span class="term" data-key="base_angles">זווית בסיס</span>?</div>
+          <div class="num-input-wrap">
+            <input type="number" id="in-checkB" class="num-input" placeholder="מעלות">
+            <span>מעלות (<span class="math">°</span>)</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkNumber('in-checkB', 40, 'fb-checkB', 'מצוין! 180° - 100° = 80°, ומחלקים ב-2: 80° ÷ 2 = 40°.', 'לא בדיוק. נסי קודם לחסר את זווית הראש (100°) מ-180°, ואז לחלק את התוצאה ב-2.')">בדיקה</button>
+            <button type="button" class="btn btn-warning" onclick="toggleEl('hint-checkB')">רמז</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-checkB')">הצגת פתרון</button>
+          </div>
+          <div id="fb-checkB" class="feedback"></div>
+          <div id="hint-checkB" class="hint-box">סכום כל הזוויות הוא <span class="math">180°</span>. כמה נשאר לשתי זוויות הבסיס יחד?</div>
+          <div id="sol-checkB" class="solution-box">
+            שלב 1: <span class="math">180° - 100° = 80°</span>.<br>
+            שלב 2: בגלל שזוויות הבסיס שוות, מחלקים ב-2: <span class="math">80° ÷ 2 = 40°</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step C -->
+      <div class="lesson-step">
+        <div class="lesson-step-title">מקטע ג': הקו המיוחד היוצא מהקודקוד אל הבסיס</div>
+        <p>
+          ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span>, אם מציירים קו מה<span class="term" data-key="vertex">קודקוד</span> של הראש אל ה<span class="term" data-key="base">בסיס</span>,
+          שלושה קווים מיוחדים <strong><span class="term" data-key="coincide">מתלכדים</span></strong> (הופכים להיות בדיוק אותו קו!):
+        </p>
+        <ul class="clean-list">
+          <li><strong><span class="term" data-key="altitude">הגובה</span></strong> לבסיס (יוצר <span class="math">90°</span>)</li>
+          <li><strong><span class="term" data-key="median">התיכון</span></strong> לבסיס (חוצה את הבסיס ל-2 חלקים שווים: <span class="math">BD = DC</span>)</li>
+          <li><strong><span class="term" data-key="bisector">חוצה זווית</span></strong> הראש (חוצה את <span class="math">∠A</span> ל-2 זוויות שוות)</li>
+        </ul>
+
+        <div class="warning-box">
+          <strong>⚠️ טעות נפוצה שכדאי להיזהר ממנה!</strong><br>
+          התכונה הזו נכונה <strong>רק</strong> לקו שיוצא מ<span class="term" data-key="apex_angle">זווית הראש</span> אל ה<span class="term" data-key="base">בסיס</span>!
+          היא <strong>לא</strong> נכונה לגובה או תיכון שיוצא אל אחת ה<span class="term" data-key="legs">שוקיים</span>.
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-question">בדיקת הבנה ג': במשולש שווה שוקיים <span class="math">ABC</span> (<span class="math">AB = AC</span>), הקטע <span class="math">AD</span> הוא גובה לבסיס <span class="math">BC</span>. אם <span class="math">BC = 12</span> ס"מ, מהו האורך של <span class="math">BD</span>?</div>
+          <div class="options-list">
+            <label class="option-label"><input type="radio" name="checkC" value="12"> <span class="math">12</span> ס"מ</label>
+            <label class="option-label"><input type="radio" name="checkC" value="6"> <span class="math">6</span> ס"מ</label>
+            <label class="option-label"><input type="radio" name="checkC" value="4"> <span class="math">4</span> ס"מ</label>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="checkSimpleRadio('checkC', '6', 'fb-checkC', 'מעולה! הגובה לבסיס הוא גם תיכון לבסיס, לכן הוא מחלק את BC לשני חלקים שווים: 12 ÷ 2 = 6 ס״מ.', 'נסי שוב: במשולש שווה שוקיים, הגובה לבסיס הוא גם תיכון לבסיס, כלומר D נמצאת בדיוק באמצע BC.')">בדיקה</button>
+          <div id="fb-checkC" class="feedback"></div>
+        </div>
+      </div>
+
+      <div class="section-nav-footer">
+        <button type="button" class="btn btn-secondary nav-jump" data-target="sec-1">➡ חזרה לחלק 1</button>
+        <button type="button" class="btn btn-primary nav-jump" data-target="sec-3">המשך ליישומון האינטראקטיבי ⬅</button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- PART 3: Interactive SVG Applet        -->
+    <!-- ===================================== -->
+    <section id="sec-3" class="section-card">
+      <span class="section-badge">חלק 3 מתוך 5</span>
+      <h2>יישומון אינטראקטיבי: חוקרים משולש שווה שוקיים</h2>
+      <p>הזיזי את המחוון למטה כדי לשנות את <span class="term" data-key="apex_angle">זווית הראש</span> (<span class="math">∠A</span>) וראי בזמן אמת מה קורה לשאר החלקים במשולש!</p>
+
+      <div class="applet-wrap">
+        <div class="svg-box" style="margin:0;">
+          <svg id="live-svg" viewBox="0 0 400 280" width="400" height="280" aria-label="יישומון אינטראקטיבי משולש שווה שוקיים">
+            <!-- Triangle polygon -->
+            <polygon id="tri-poly" points="200,30 120,230 280,230" fill="#eef6fc" stroke="#1d6fa5" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Special line AD -->
+            <g id="special-line-group">
+              <line id="ad-line" x1="200" y1="30" x2="200" y2="230" stroke="#c86d1f" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <!-- Right angle square at D -->
+              <polyline id="right-angle-mark" points="200,216 186,216 186,230" fill="none" stroke="#c86d1f" stroke-width="2"/>
+              <text id="label-D" x="200" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#c86d1f">D</text>
+              <!-- BD = DC ticks -->
+              <line id="tick-bd" x1="160" y1="224" x2="160" y2="236" stroke="#1f8a5b" stroke-width="2.5"/>
+              <line id="tick-dc" x1="240" y1="224" x2="240" y2="236" stroke="#1f8a5b" stroke-width="2.5"/>
+            </g>
+            <!-- Vertex labels -->
+            <text id="label-A" x="200" y="20" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">A</text>
+            <text id="label-B" x="106" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">B</text>
+            <text id="label-C" x="294" y="240" text-anchor="middle" font-size="16" font-weight="bold" fill="#102a43">C</text>
+            <!-- Angle values -->
+            <text id="txt-angA" x="200" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d6fa5">60°</text>
+            <text id="txt-angB" x="140" y="220" text-anchor="start" font-size="13" font-weight="bold" fill="#1f8a5b">60°</text>
+            <text id="txt-angC" x="260" y="220" text-anchor="end" font-size="13" font-weight="bold" fill="#1f8a5b">60°</text>
+          </svg>
+        </div>
+
+        <div class="controls-panel">
+          <div class="slider-group">
+            <label for="angle-slider">
+              <span>זווית הראש (<span class="math">∠A</span>)</span>
+              <span id="slider-val" class="ltr">60°</span>
+            </label>
+            <input type="range" id="angle-slider" min="20" max="140" value="60" step="1">
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="btn-toggle-ad" style="width:100%;">
+            הסתר/הצג קו מיוחד <span class="math">AD</span> (גובה/תיכון/חוצה זווית)
+          </button>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">זווית בסיס <span class="math">∠B</span></div>
+              <div class="stat-value" id="stat-b">60°</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">זווית בסיס <span class="math">∠C</span></div>
+              <div class="stat-value" id="stat-c">60°</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">סכום הזוויות</div>
+              <div class="stat-value" id="stat-sum">180°</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">אורך הבסיס <span class="math">BC</span> (משוער)</div>
+              <div class="stat-value" id="stat-bc">10.0</div>
+            </div>
+          </div>
+
+          <div id="special-status" class="special-status"></div>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px;">
+        <strong>🧭 מה כדאי לבדוק ולגלות?</strong>
+        <ul class="clean-list">
+          <li>כווני את המחוון ל-<span class="math">60°</span>: מה קרה לזוויות הבסיס? (המשולש הופך למשולש שווה צלעות!)</li>
+          <li>כווני את המחוון ל-<span class="math">90°</span>: איזה משולש מיוחד קיבלת? (<span class="term" data-key="right_triangle">משולש ישר זווית</span> ושווה שוקיים!)</li>
+          <li>שימי לב: לא משנה איזו זווית את בוחרת, <span class="math">∠B</span> ו-<span class="math">∠C</span> תמיד שוות זו לזו, ו<span class="term" data-key="sum_angles">סכום הזוויות במשולש</span> תמיד <span class="math">180°</span>!</li>
+        </ul>
+      </div>
+
+      <div class="section-nav-footer">
+        <button type="button" class="btn btn-secondary nav-jump" data-target="sec-2">➡ חזרה לחלק 2</button>
+        <button type="button" class="btn btn-primary nav-jump" data-target="sec-4">המשך לתרגול האינטראקטיבי ⬅</button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- PART 4: Graded Interactive Practice   -->
+    <!-- ===================================== -->
+    <section id="sec-4" class="section-card">
+      <span class="section-badge">חלק 4 מתוך 5</span>
+      <h2>תרגול אינטראקטיבי מדורג</h2>
+      <p>לכל שאלה יש רמזים מדורגים ואפשרות לראות פתרון מלא. אם טעית, אל דאגה — קראי את ההסבר ונסי שוב!</p>
+
+      <!-- Question 1 -->
+      <div class="quiz-box">
+        <div class="quiz-question">שאלה 1 (בדיקת מושג): במשולש <span class="math">KLM</span> נתון כי <span class="math">KL = KM</span>. מהן <span class="term" data-key="base_angles">זוויות הבסיס</span>?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q1" value="KL"> <span class="math">∠K</span> ו-<span class="math">∠L</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="LM"> <span class="math">∠L</span> ו-<span class="math">∠M</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="KM"> <span class="math">∠K</span> ו-<span class="math">∠M</span></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkSimpleRadio('q1', 'LM', 'fb-q1', 'כל הכבוד! השוקיים הן KL ו-KM, ולכן K הוא קודקוד הראש והבסיס הוא LM. זוויות הבסיס הן ∠L ו-∠M.', 'נסי שוב: האות שחוזרת בשתי השוקיים השוות (K) היא זווית הראש. שתי הזוויות האחרות הן זוויות הבסיס.')">בדיקה</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q1a')">רמז 1</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q1b')">רמז 2</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-q1')">הצגת פתרון מלא</button>
+        </div>
+        <div id="fb-q1" class="feedback"></div>
+        <div id="hint-q1a" class="hint-box">השוקיים השוות הן <span class="math">KL</span> ו-<span class="math">KM</span>. איזו אות מופיעה בשתיהן?</div>
+        <div id="hint-q1b" class="hint-box">האות <span class="math">K</span> היא קודקוד הראש, לכן הצלע <span class="math">LM</span> היא הבסיס.</div>
+        <div id="sol-q1" class="solution-box">כיוון ש-<span class="math">KL = KM</span>, שתי השוקיים נפגשות בקודקוד <span class="math">K</span>. לכן הבסיס הוא <span class="math">LM</span>, וזוויות הבסיס הן <span class="math">∠L</span> ו-<span class="math">∠M</span>.</div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="quiz-box">
+        <div class="quiz-question">שאלה 2 (יישום בסיסי): ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span> <span class="term" data-key="apex_angle">זווית הראש</span> היא <span class="math">70°</span>. כמה מעלות כל <span class="term" data-key="base_angles">זווית בסיס</span>?</div>
+        <div class="num-input-wrap">
+          <input type="number" id="in-q2" class="num-input" placeholder="מעלות">
+          <span>מעלות (<span class="math">°</span>)</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkNumber('in-q2', 55, 'fb-q2', 'נהדר! 180° - 70° = 110°, וכשמחלקים ב-2 מקבלים 55° לכל זווית בסיס.', 'עדיין לא מדויק. בדקי שוב: חיסרי 70° מ-180°, ואז חלקי את התוצאה ב-2.')">בדיקה</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q2a')">רמז 1</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q2b')">רמז 2</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-q2')">הצגת פתרון מלא</button>
+        </div>
+        <div id="fb-q2" class="feedback"></div>
+        <div id="hint-q2a" class="hint-box"><span class="term" data-key="sum_angles">סכום זוויות במשולש</span> הוא <span class="math">180°</span>. חשבי <span class="math">180° - 70°</span>.</div>
+        <div id="hint-q2b" class="hint-box">נשארו <span class="math">110°</span> לשתי זוויות בסיס שוות. חלקי <span class="math">110°</span> ב-2.</div>
+        <div id="sol-q2" class="solution-box">
+          1. <span class="math">180° - 70° = 110°</span> (סכום שתי זוויות הבסיס).<br>
+          2. <span class="math">110° ÷ 2 = 55°</span> (זוויות הבסיס שוות זו לזו).
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="quiz-box">
+        <div class="quiz-question">שאלה 3 (יישום הפוך): ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span>, <span class="term" data-key="base_angles">זווית בסיס</span> אחת שווה ל-<span class="math">52°</span>. כמה מעלות שווה <span class="term" data-key="apex_angle">זווית הראש</span>?</div>
+        <div class="num-input-wrap">
+          <input type="number" id="in-q3" class="num-input" placeholder="מעלות">
+          <span>מעלות (<span class="math">°</span>)</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkNumber('in-q3', 76, 'fb-q3', 'מעולה! שתי זוויות הבסיס הן 52° כל אחת, יחד 104°. לכן זווית הראש היא 180° - 104° = 76°.', 'לא בדיוק. זכרי שגם זווית הבסיס השנייה שווה ל-52°! חברי אותן יחד ואז חסרי מ-180°.')">בדיקה</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q3a')">רמז 1</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q3b')">רמז 2</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-q3')">הצגת פתרון מלא</button>
+        </div>
+        <div id="fb-q3" class="feedback"></div>
+        <div id="hint-q3a" class="hint-box">גם זווית הבסיס השנייה שווה ל-<span class="math">52°</span>.</div>
+        <div id="hint-q3b" class="hint-box">חברי <span class="math">52° + 52° = 104°</span> וחסרי מ-<span class="math">180°</span>.</div>
+        <div id="sol-q3" class="solution-box">
+          1. זוויות הבסיס שוות, לכן שתיהן <span class="math">52°</span>.<br>
+          2. יחד: <span class="math">52° + 52° = 104°</span>.<br>
+          3. זווית הראש: <span class="math">180° - 104° = 76°</span>.
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="quiz-box">
+        <div class="quiz-question">שאלה 4 (איתור טעות / נימוק): תלמיד אמר: "בכל משולש שווה שוקיים, ה<span class="term" data-key="altitude">גובה</span> ל<span class="term" data-key="legs">שוק</span> הוא גם <span class="term" data-key="median">תיכון</span> לשוק." האם הוא צודק?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q4" value="yes"> כן, כי כל הגבהים מתלכדים עם התיכונים.</label>
+          <label class="option-label"><input type="radio" name="q4" value="no"> לא, התלכדות הגובה, התיכון וחוצה הזווית נכונה רק לקו היוצא מזווית הראש אל הבסיס.</label>
+          <label class="option-label"><input type="radio" name="q4" value="sometimes"> רק אם זווית הראש קטנה מ-<span class="math">90°</span>.</label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkSimpleRadio('q4', 'no', 'fb-q4', 'מדויק! תפסת את הטעות הנפוצה. הגובה, התיכון וחוצה הזווית מתלכדים רק כשהם יוצאים מזווית הראש אל הבסיס (לא לשוק).', 'כדאי לבדוק שוב את האזהרה במקטע ג׳: לאיזו צלע זה נכון?')">בדיקה</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q4')">רמז</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-q4')">הצגת פתרון מלא</button>
+        </div>
+        <div id="fb-q4" class="feedback"></div>
+        <div id="hint-q4" class="hint-box">המשפט אומר: "גובה ל<strong>שוק</strong>". האם המשפט שלמדנו מדבר על שוק או על בסיס?</div>
+        <div id="sol-q4" class="solution-box">התלמיד טועה. ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span>, הגובה, התיכון וחוצה הזווית <span class="term" data-key="coincide">מתלכדים</span> <strong>רק</strong> כאשר הם יוצאים מ<span class="term" data-key="apex_angle">זווית הראש</span> אל ה<span class="term" data-key="base">בסיס</span>.</div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="quiz-box">
+        <div class="quiz-question">שאלה 5 (אתגר ⭐): ב<span class="term" data-key="isosceles">משולש שווה שוקיים</span> <span class="math">ABC</span> (<span class="math">AB = AC</span>), זווית הבסיס <span class="math">∠B</span> גדולה ב-<span class="math">30°</span> מזווית הראש <span class="math">∠A</span>. מצאי את זווית הראש <span class="math">∠A</span>.</div>
+        <div class="num-input-wrap">
+          <input type="number" id="in-q5" class="num-input" placeholder="מעלות">
+          <span>מעלות (<span class="math">°</span>)</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkNumber('in-q5', 40, 'fb-q5', 'וואו, כל הכבוד!! פתרת שאלת אתגר! x + (x+30) + (x+30) = 180 → 3x + 60 = 180 → 3x = 120 → x = 40°.', 'נסי שוב! השתמשי בנעלם x עבור זווית הראש ∠A, ורשמי משוואה לסכום כל 3 הזוויות.')">בדיקה</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q5a')">רמז 1</button>
+          <button type="button" class="btn btn-warning" onclick="toggleEl('hint-q5b')">רמז 2</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleEl('sol-q5')">הצגת פתרון מלא</button>
+        </div>
+        <div id="fb-q5" class="feedback"></div>
+        <div id="hint-q5a" class="hint-box">נסמן: <span class="math">∠A = x</span>. אז <span class="math">∠B = x + 30°</span> וגם <span class="math">∠C = x + 30°</span>.</div>
+        <div id="hint-q5b" class="hint-box">פתרי את המשוואה: <span class="math">x + (x + 30) + (x + 30) = 180</span>.</div>
+        <div id="sol-q5" class="solution-box">
+          1. נסמן <span class="math">∠A = x</span>.<br>
+          2. זוויות הבסיס שוות: <span class="math">∠B = ∠C = x + 30°</span>.<br>
+          3. סכום זוויות במשולש הוא <span class="math">180°</span>:<br>
+          <span class="math">x + x + 30 + x + 30 = 180</span><br>
+          <span class="math">3x + 60 = 180</span><br>
+          <span class="math">3x = 120</span><br>
+          <span class="math">x = 40°</span>. לכן <span class="math">∠A = 40°</span>.
+        </div>
+      </div>
+
+      <div class="section-nav-footer">
+        <button type="button" class="btn btn-secondary nav-jump" data-target="sec-3">➡ חזרה ליישומון</button>
+        <button type="button" class="btn btn-primary nav-jump" data-target="sec-5">המשך לסיכום ורפלקציה ⬅</button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- PART 5: Summary & Reflection          -->
+    <!-- ===================================== -->
+    <section id="sec-5" class="section-card">
+      <span class="section-badge">חלק 5 מתוך 5</span>
+      <h2>סיכום ורפלקציה</h2>
+      <p>הנה כל הדברים הכי חשובים שלמדנו היום במקום אחד:</p>
+      <ul class="clean-list">
+        <li><span class="term" data-key="isosceles">משולש שווה שוקיים</span> הוא משולש עם שתי <span class="term" data-key="legs">שוקיים</span> שוות וצלע שלישית שנקראת <span class="term" data-key="base">בסיס</span>.</li>
+        <li><strong><span class="term" data-key="base_angles">זוויות הבסיס</span></strong> תמיד שוות זו לזו.</li>
+        <li><strong>המשפט ההפוך:</strong> אם במשולש שתי זוויות שוות, אז הוא משולש שווה שוקיים.</li>
+        <li>הקו שיוצא מ<span class="term" data-key="apex_angle">זווית הראש</span> אל ה<span class="term" data-key="base">בסיס</span> הוא מיוחד: <span class="term" data-key="altitude">הגובה</span>, <span class="term" data-key="median">התיכון</span> ו<span class="term" data-key="bisector">חוצה הזווית</span> <strong><span class="term" data-key="coincide">מתלכדים</span></strong> (רק לבסיס, לא לשוקיים!).</li>
+        <li><span class="term" data-key="sum_angles">סכום זוויות במשולש</span> הוא תמיד <span class="math">180°</span>.</li>
+      </ul>
+
+      <div class="reflection-quote">
+        חשוב לעצור ולחשוב: האם הבנתי את כל שלבי הלמידה? האם נשאר משהו שאינו ברור לי? אם כן, כדאי לרשום לעצמי את השאלה ולהביא אותה לשיעור בכיתה.
+      </div>
+
+      <div class="section-nav-footer">
+        <button type="button" class="btn btn-secondary nav-jump" data-target="sec-4">➡ חזרה לתרגול</button>
+        <button type="button" class="btn btn-primary nav-jump" data-target="sec-1">חזרה להתחלה ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================
+    // 1. Offline French Dictionary & Tooltip
+    // =========================================
+    const GLOSSARY = {
+      isosceles:      { he: "משולש שווה שוקיים", fr: "triangle isocèle" },
+      legs:           { he: "שוק / שוקיים", fr: "côté égal / côtés égaux (les jambes)" },
+      base:           { he: "בסיס", fr: "base" },
+      base_angles:    { he: "זוויות בסיס", fr: "angles à la base" },
+      apex_angle:     { he: "זווית ראש", fr: "angle au sommet" },
+      vertex:         { he: "קודקוד", fr: "sommet" },
+      side:           { he: "צלע", fr: "côté" },
+      angle:          { he: "זווית", fr: "angle" },
+      altitude:       { he: "גובה", fr: "hauteur" },
+      median:         { he: "תיכון", fr: "médiane" },
+      bisector:       { he: "חוצה זווית", fr: "bissectrice" },
+      coincide:       { he: "מתלכדים", fr: "coïncident / sont confondus" },
+      perimeter:      { he: "היקף", fr: "périmètre" },
+      area:           { he: "שטח", fr: "aire" },
+      right_triangle: { he: "משולש ישר זווית", fr: "triangle rectangle" },
+      sum_angles:     { he: "סכום זוויות במשולש", fr: "somme des angles d'un triangle" },
+      equal:          { he: "שווה", fr: "égal(e)" },
+      perpendicular:  { he: "מאונך", fr: "perpendiculaire" },
+      midpoint:       { he: "אמצע קטע", fr: "milieu d'un segment" },
+      justification:  { he: "נימוק / הוכחה", fr: "justification / démonstration" }
+    };
+
+    const tooltip = document.getElementById("fr-tooltip");
+    const ttHe = document.getElementById("tt-he");
+    const ttFr = document.getElementById("tt-fr");
+    const ttClose = document.getElementById("tt-close");
+
+    function showTooltip(el) {
+      const key = el.getAttribute("data-key");
+      const entry = GLOSSARY[key];
+      if (!entry) return;
+      ttHe.textContent = entry.he;
+      ttFr.textContent = entry.fr;
+      tooltip.style.display = "block";
+
+      const rect = el.getBoundingClientRect();
+      const ttRect = tooltip.getBoundingClientRect();
+      let top = rect.bottom + 8;
+      let left = rect.left + (rect.width / 2) - (ttRect.width / 2);
+
+      if (left < 10) left = 10;
+      if (left + ttRect.width > window.innerWidth - 10) {
+        left = window.innerWidth - ttRect.width - 10;
+      }
+      if (top + ttRect.height > window.innerHeight - 10) {
+        top = rect.top - ttRect.height - 8;
+      }
+      tooltip.style.top = top + "px";
+      tooltip.style.left = left + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    document.querySelectorAll(".term").forEach(el => {
+      el.setAttribute("tabindex", "0");
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showTooltip(el);
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          showTooltip(el);
+        }
+      });
+    });
+
+    ttClose.addEventListener("click", hideTooltip);
+    document.addEventListener("click", (e) => {
+      if (!tooltip.contains(e.target) && !e.target.classList.contains("term")) {
+        hideTooltip();
+      }
+    });
+
+    // =========================================
+    // 2. Navigation & Progress Bar
+    // =========================================
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const sections = ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5"];
+    const progressFill = document.getElementById("progress-fill");
+    const progressLabel = document.getElementById("progress-label");
+
+    function updateActiveNav(targetId) {
+      const idx = sections.indexOf(targetId);
+      if (idx === -1) return;
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-target") === targetId);
+      });
+      const pct = ((idx + 1) / sections.length) * 100;
+      progressFill.style.width = pct + "%";
+      progressLabel.textContent = "חלק " + (idx + 1) + " מתוך " + sections.length;
+    }
+
+    function scrollToSection(targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        updateActiveNav(targetId);
+      }
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => scrollToSection(btn.getAttribute("data-target")));
+    });
+
+    document.querySelectorAll(".nav-jump").forEach(btn => {
+      btn.addEventListener("click", () => scrollToSection(btn.getAttribute("data-target")));
+    });
+
+    // Hook reveal
+    document.getElementById("btn-reveal-hook").addEventListener("click", () => {
+      const box = document.getElementById("hook-answer");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    // =========================================
+    // 3. Quiz Helper Functions
+    // =========================================
+    function toggleEl(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = (el.style.display === "block") ? "none" : "block";
+    }
+
+    function checkSimpleRadio(name, correctVal, fbId, okMsg, errMsg) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(fbId);
+      if (!selected) {
+        fb.className = "feedback err";
+        fb.textContent = "אנא בחרי תשובה לפני הלחיצה על בדיקה.";
+        return;
+      }
+      if (selected.value === correctVal) {
+        fb.className = "feedback ok";
+        fb.textContent = okMsg;
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = errMsg;
+      }
+    }
+
+    function checkNumber(inputId, correctNum, fbId, okMsg, errMsg) {
+      const val = document.getElementById(inputId).value.trim();
+      const fb = document.getElementById(fbId);
+      if (val === "") {
+        fb.className = "feedback err";
+        fb.textContent = "אנא הקלידי מספר לפני הלחיצה על בדיקה.";
+        return;
+      }
+      const num = parseFloat(val);
+      if (num === correctNum) {
+        fb.className = "feedback ok";
+        fb.textContent = okMsg;
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = errMsg;
+      }
+    }
+
+    // =========================================
+    // 4. Interactive SVG Applet
+    // =========================================
+    const slider = document.getElementById("angle-slider");
+    const sliderVal = document.getElementById("slider-val");
+    const triPoly = document.getElementById("tri-poly");
+    const adLine = document.getElementById("ad-line");
+    const rightAngleMark = document.getElementById("right-angle-mark");
+    const specialGroup = document.getElementById("special-line-group");
+    const tickBd = document.getElementById("tick-bd");
+    const tickDc = document.getElementById("tick-dc");
+    const labelA = document.getElementById("label-A");
+    const labelB = document.getElementById("label-B");
+    const labelC = document.getElementById("label-C");
+    const labelD = document.getElementById("label-D");
+    const txtAngA = document.getElementById("txt-angA");
+    const txtAngB = document.getElementById("txt-angB");
+    const txtAngC = document.getElementById("txt-angC");
+    const statB = document.getElementById("stat-b");
+    const statC = document.getElementById("stat-c");
+    const statBC = document.getElementById("stat-bc");
+    const specialStatus = document.getElementById("special-status");
+
+    let showAD = true;
+    document.getElementById("btn-toggle-ad").addEventListener("click", () => {
+      showAD = !showAD;
+      specialGroup.style.display = showAD ? "inline" : "none";
+    });
+
+    function updateApplet() {
+      const angA = parseInt(slider.value, 10);
+      const angB = (180 - angA) / 2;
+      const radHalf = (angA / 2) * (Math.PI / 180);
+
+      // Fixed leg length in SVG coordinates
+      const legPx = 190;
+      const cx = 200;
+      const topY = 38;
+      const halfBase = legPx * Math.sin(radHalf);
+      const height = legPx * Math.cos(radHalf);
+      const baseY = topY + height;
+
+      const bx = cx - halfBase;
+      const cxRight = cx + halfBase;
+
+      triPoly.setAttribute("points", `${cx},${topY} ${bx},${baseY} ${cxRight},${baseY}`);
+      adLine.setAttribute("x1", cx);
+      adLine.setAttribute("y1", topY);
+      adLine.setAttribute("x2", cx);
+      adLine.setAttribute("y2", baseY);
+
+      const sq = 12;
+      rightAngleMark.setAttribute("points", `${cx},${baseY - sq} ${cx - sq},${baseY - sq} ${cx - sq},${baseY}`);
+
+      tickBd.setAttribute("x1", (cx + bx) / 2);
+      tickBd.setAttribute("x2", (cx + bx) / 2);
+      tickBd.setAttribute("y1", baseY - 6);
+      tickBd.setAttribute("y2", baseY + 6);
+
+      tickDc.setAttribute("x1", (cx + cxRight) / 2);
+      tickDc.setAttribute("x2", (cx + cxRight) / 2);
+      tickDc.setAttribute("y1", baseY - 6);
+      tickDc.setAttribute("y2", baseY + 6);
+
+      labelA.setAttribute("x", cx);
+      labelA.setAttribute("y", topY - 12);
+      labelB.setAttribute("x", bx - 14);
+      labelB.setAttribute("y", baseY + 12);
+      labelC.setAttribute("x", cxRight + 14);
+      labelC.setAttribute("y", baseY + 12);
+      labelD.setAttribute("x", cx);
+      labelD.setAttribute("y", baseY + 20);
+
+      txtAngA.setAttribute("x", cx);
+      txtAngA.setAttribute("y", topY + 34);
+      txtAngA.textContent = angA + "°";
+
+      txtAngB.setAttribute("x", bx + 18);
+      txtAngB.setAttribute("y", baseY - 8);
+      txtAngB.textContent = angB + "°";
+
+      txtAngC.setAttribute("x", cxRight - 18);
+      txtAngC.setAttribute("y", baseY - 8);
+      txtAngC.textContent = angB + "°";
+
+      sliderVal.textContent = angA + "°";
+      statB.textContent = angB + "°";
+      statC.textContent = angB + "°";
+
+      // Assume leg = 10 units -> BC = 2 * 10 * sin(angA/2)
+      const bcLen = (20 * Math.sin(radHalf)).toFixed(1);
+      statBC.textContent = bcLen;
+
+      if (angA === 60) {
+        specialStatus.style.display = "block";
+        specialStatus.textContent = "✨ גילוי! כל הזוויות 60° — זהו משולש שווה צלעות!";
+      } else if (angA === 90) {
+        specialStatus.style.display = "block";
+        specialStatus.textContent = "✨ גילוי! זווית הראש 90° — זהו משולש ישר זווית ושווה שוקיים!";
+      } else {
+        specialStatus.style.display = "none";
+      }
+    }
+
+    slider.addEventListener("input", updateApplet);
+    updateApplet();
+  </script>
+</body>
+</html>
