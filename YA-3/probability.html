@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כפל וחיבור הסתברויות – י' 3 יח"ל</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #7c3aed;
+      --accent-light: #f5f3ff;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 50px;
+      font-size: 16px;
+    }
+
+    /* סרגל עליון וניווט של 3 שלבים */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-grade {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 1 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* תוכן ראשי */
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      min-width: 0;
+    }
+
+    .section {
+      display: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      max-width: 100%;
+    }
+
+    .step-tag.purple {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .step-tag.green {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .step-tag.orange {
+      background: var(--warn-light);
+      color: var(--warn);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 12px 0 6px;
+      color: #1e293b;
+    }
+
+    p {
+      margin-bottom: 8px;
+      overflow-wrap: break-word;
+    }
+
+    /* כיוון מתמטי תקין וקו שבר אמיתי */
+    .math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-family: "Courier New", Consolas, monospace;
+      font-weight: 700;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
+      font-size: 0.95em;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-weight: 800;
+      font-size: 0.92em;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+
+    .formula-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .formula-box.purple {
+      background: var(--accent-light);
+      border-right-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .keyword-and {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .keyword-or {
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    /* כפתורים ושדות קלט */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 95px;
+      min-width: 0;
+      padding: 10px 10px;
+      font-size: 0.9rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+
+    input[type="number"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .input-row .btn {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 11px 18px;
+    }
+
+    /* משוב, רמז ופתרון */
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--success-light);
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--danger-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .reveal-box.hint {
+      background: var(--warn-light);
+      border-color: #f59e0b;
+    }
+
+    .reveal-box.sol {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* יישומון ארוחה - 3 מנות × 2 תוספות = 6 תוצאות */
+    .menu-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .menu-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.9rem;
+      min-width: 0;
+    }
+
+    .menu-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .menu-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .prob-pill {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 6px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .prob-pill.side {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .sample-cell {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .sample-cell .emoji-pair {
+      font-size: 1.45rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cell-prob {
+      display: inline-block;
+      margin-top: 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sample-cell.highlight-and {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    .sample-cell.highlight-or {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+    }
+
+    .sample-cell.highlight-mid {
+      border-color: var(--warn);
+      background: var(--warn-light);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+    }
+
+    /* הפרדה ויזואלית ברורה בין וגם (כפל) ל-או (חיבור) ביישומון */
+    .applet-group {
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .applet-group.and-group {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+    }
+
+    .applet-group.or-group {
+      background: var(--accent-light);
+      border: 1px solid #ddd6fe;
+    }
+
+    .applet-group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .applet-group.and-group .applet-group-title {
+      color: var(--primary-dark);
+    }
+
+    .applet-group.or-group .applet-group-title {
+      color: var(--accent);
+    }
+
+    .applet-divider {
+      margin: 14px 0 4px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 2px dashed #f59e0b;
+      color: #9a3412;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* ניווט תחתון */
+    .section-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-nav .btn {
+      flex: 1 1 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- סרגל עליון: 3 שלבים ברורים -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">
+        <span>כפל וחיבור הסתברויות</span>
+        <span class="badge-grade">כיתה י' • 3 יח"ל</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <nav class="nav-pills" id="navPills">
+        <button class="nav-pill active" onclick="goSection(0)">1. הסבר (וגם / או)</button>
+        <button class="nav-pill" onclick="goSection(1)">2. דוגמה חיה (ארוחה)</button>
+        <button class="nav-pill" onclick="goSection(2)">3. תרגול (3 תרגילים)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- שלב 1: הסבר (וגם / או) -->
+    <section class="section active" id="sec-0">
+      <div class="card">
+        <span class="step-tag">שלב 1 מתוך 3 • מושג בסיס</span>
+        <h2>מאורעות בלתי תלויים</h2>
+        <p>שני מאורעות נקראים <strong>בלתי תלויים</strong> כשהתוצאה של הראשון <strong>לא משפיעה</strong> על השני (כמו הטלת מטבע ואז זריקת קובייה).</p>
+      </div>
+
+      <!-- כלל הכפל: וגם -->
+      <div class="card">
+        <span class="step-tag">כלל הכפל</span>
+        <h2>מילת המפתח: <span class="keyword-and">וגם</span> = כפל</h2>
+        <div class="formula-box">
+          <span>P(A וגם B)</span><span>=</span><span>P(A) × P(B)</span>
+        </div>
+        <p><strong>דוגמה פתורה:</strong> הסיכוי להספיק לאוטובוס <span class="math">0.7</span> <strong>וגם</strong> לרכבת <span class="math">0.6</span>:<br>
+        <span class="math">0.7 × 0.6 = 0.42</span></p>
+
+        <p style="margin-top:10px;"><strong>בדיקה מהירה:</strong> מה הפעולה למילה <span class="keyword-and">וגם</span>?</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="checkQ('fb-and-chk', true, 'נכון! וגם = כפל (×).', '')">כפל (×)</button>
+          <button class="btn btn-secondary" onclick="checkQ('fb-and-chk', false, '', 'לא — חיבור זה או. וגם = כפל (×).')">חיבור (+)</button>
+        </div>
+        <div class="feedback" id="fb-and-chk"></div>
+      </div>
+
+      <!-- כלל החיבור: או -->
+      <div class="card">
+        <span class="step-tag purple">כלל החיבור</span>
+        <h2>מילת המפתח: <span class="keyword-or">או</span> = חיבור</h2>
+        <div class="formula-box purple">
+          <span>P(A או B)</span><span>=</span><span>P(A) + P(B)</span>
+        </div>
+
+        <h3>דוגמה 1 – פשוטה (חיבור בלבד):</h3>
+        <p>מטילים קובייה מאוזנת. מה הסיכוי לקבל <strong>1 <span class="keyword-or">או</span> 6</strong>?<br>
+        <span class="math"><span class="frac"><span class="num">1</span><span class="den">6</span></span> + <span class="frac"><span class="num">1</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">6</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span></p>
+
+        <h3>דוגמה 2 – משולבת (כפל וגם חיבור):</h3>
+        <div class="step-item">
+          יעל משחקת <strong>2 משחקים</strong> ורוצה לנצח <strong>באחד בדיוק</strong>:<br>
+          (ניצחון <strong>וגם</strong> הפסד) <strong>או</strong> (הפסד <strong>וגם</strong> ניצחון) — מחשבים כל אפשרות ב<strong>כפל</strong>, ובסוף <strong>מחברים</strong>.
+        </div>
+      </div>
+
+      <div class="section-nav">
+        <button class="btn btn-primary" onclick="goSection(1)">המשך לדוגמה החיה ←</button>
+      </div>
+    </section>
+
+    <!-- שלב 2: דוגמה חיה (יישומון הארוחה 3×2) -->
+    <section class="section" id="sec-1">
+      <div class="card">
+        <span class="step-tag purple">שלב 2 מתוך 3 • דוגמה חיה</span>
+        <h2>ארוחה בהגרלה</h2>
+
+        <div class="menu-columns">
+          <div class="menu-box">
+            <strong>1. עיקרית (3)</strong>
+            <div class="menu-item-row"><span>🍕 פיצה</span><span class="prob-pill"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></div>
+            <div class="menu-item-row"><span>🍔 המבורגר</span><span class="prob-pill"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></div>
+            <div class="menu-item-row"><span>🍝 פסטה</span><span class="prob-pill"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></div>
+          </div>
+          <div class="menu-box">
+            <strong>2. תוספת (2)</strong>
+            <div class="menu-item-row"><span>🍟 צ'יפס</span><span class="prob-pill side"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></div>
+            <div class="menu-item-row"><span>🥗 סלט</span><span class="prob-pill side"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></div>
+          </div>
+        </div>
+
+        <p style="text-align:center;">סה"כ <strong>6 ארוחות</strong> • כל ארוחה: <span class="math"><span class="frac"><span class="num">1</span><span class="den">3</span></span> × <span class="frac"><span class="num">1</span><span class="den">2</span></span> = <span class="frac"><span class="num">1</span><span class="den">6</span></span></span></p>
+
+        <div class="sample-grid" id="sampleGrid"></div>
+
+        <!-- קבוצה א': דוגמאות של וגם (כפל) -->
+        <div class="applet-group and-group">
+          <div class="applet-group-title">א. דוגמאות של "וגם" (כפל) — ארוחה אחת מסוימת:</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn btn-primary" onclick="highlightMode('and-pizza')">פיצה וגם צ'יפס</button>
+            <button class="btn btn-primary" onclick="highlightMode('and-burger')">המבורגר וגם סלט</button>
+            <button class="btn btn-primary" onclick="highlightMode('and-pasta')">פסטה וגם צ'יפס</button>
+          </div>
+        </div>
+
+        <!-- מפריד ברור במעבר ל-"או" -->
+        <div class="applet-divider">
+          ↓ כאן עוברים ל-"או" (חיבור): כשיש יותר מאפשרות אחת מתאימה ↓
+        </div>
+
+        <!-- קבוצה ב': דוגמאות של או (חיבור) -->
+        <div class="applet-group or-group">
+          <div class="applet-group-title">ב. דוגמאות של "או" (חיבור) — כמה אפשרויות שונות:</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="btn btn-accent" onclick="highlightMode('or-burgers')">המבורגר+צ'יפס או המבורגר+סלט</button>
+            <button class="btn btn-accent" onclick="highlightMode('or-mixed')">פיצה+צ'יפס או המבורגר+סלט</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="highlightMode('clear')">נקה סימון</button>
+        </div>
+
+        <div class="feedback ok" id="applet-info" style="display:block; background:#f1f5f9; color:#1e293b; border-color:#cbd5e1;">
+          לחצו על כפתור כדי לסמן בטבלה ולראות את החישוב.
+        </div>
+      </div>
+
+      <div class="section-nav">
+        <button class="btn btn-secondary" onclick="goSection(0)">→ חזרה להסבר</button>
+        <button class="btn btn-primary" onclick="goSection(2)">המשך לתרגול ←</button>
+      </div>
+    </section>
+
+    <!-- שלב 3: תרגול (3 תרגילים ברמת קושי עולה) -->
+    <section class="section" id="sec-2">
+
+      <!-- תרגיל 1: קל (וגם = כפל) -->
+      <div class="card">
+        <span class="step-tag green">תרגיל 1 מתוך 3 • קל ('וגם' = כפל)</span>
+        <p>הסיכוי להגיע בזמן לאוטובוס הוא <span class="math">0.7</span> והסיכוי להספיק לרכבת הוא <span class="math">0.6</span>.<br>
+        מה הסיכוי להספיק <strong>לשניהם</strong> (אוטובוס <strong>וגם</strong> רכבת)?</p>
+        <div class="input-row">
+          <input type="number" step="0.01" id="q1-in" placeholder="למשל: 0.42" />
+          <button class="btn btn-primary" onclick="checkNumeric('q1-in', 0.42, 'q1-fb', 'מעולה! 0.7 × 0.6 = 0.42.', 'לא מדויק — כופלים 0.7 ב-0.6.')">בדוק</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="toggleBox('q1-hint')">רמז</button>
+          <button class="btn btn-secondary" onclick="toggleBox('q1-sol')">פתרון מלא</button>
+        </div>
+        <div class="reveal-box hint" id="q1-hint">מילת המפתח היא <strong>וגם</strong> ← כופלים את ההסתברויות.</div>
+        <div class="reveal-box sol" id="q1-sol"><span class="math">0.7 × 0.6 = 0.42</span></div>
+        <div class="feedback" id="q1-fb"></div>
+      </div>
+
+      <!-- תרגיל 2: בינוני (או = חיבור בלבד) -->
+      <div class="card">
+        <span class="step-tag orange">תרגיל 2 מתוך 3 • בינוני ('או' = חיבור)</span>
+        <p>מטילים קובייה מאוזנת אחת. מה הסיכוי לקבל <strong>2 <span class="keyword-or">או</span> 5</strong>?</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="checkQ('q2-fb', false, '', 'זה הסיכוי לתוצאה אחת בלבד. צריך לחבר את שתיהן.')"><span class="frac"><span class="num">1</span><span class="den">6</span></span></button>
+          <button class="btn btn-secondary" onclick="checkQ('q2-fb', true, 'נכון מאוד! 1/6 + 1/6 = 2/6 (= 1/3).', '')"><span class="frac"><span class="num">2</span><span class="den">6</span></span></button>
+          <button class="btn btn-secondary" onclick="checkQ('q2-fb', false, '', 'לא כופלים כאן — זו הטלה אחת ומילת המפתח היא או.')"><span class="frac"><span class="num">1</span><span class="den">36</span></span></button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="toggleBox('q2-hint')">רמז</button>
+          <button class="btn btn-secondary" onclick="toggleBox('q2-sol')">פתרון מלא</button>
+        </div>
+        <div class="reveal-box hint" id="q2-hint">מילת המפתח היא <strong>או</strong> ← מחברים את הסיכוי לקבל 2 ואת הסיכוי לקבל 5.</div>
+        <div class="reveal-box sol" id="q2-sol">
+          <span class="math"><span class="frac"><span class="num">1</span><span class="den">6</span></span> + <span class="frac"><span class="num">1</span><span class="den">6</span></span> = <span class="frac"><span class="num">2</span><span class="den">6</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+        </div>
+        <div class="feedback" id="q2-fb"></div>
+      </div>
+
+      <!-- תרגיל 3: מאתגר (משולב: כפל וגם חיבור) -->
+      <div class="card">
+        <span class="step-tag purple">תרגיל 3 מתוך 3 • מאתגר (משולב: כפל + חיבור)</span>
+        <p>הסיכוי לנצח במשחק הראשון הוא <span class="math">0.6</span>, ובמשחק השני <span class="math">0.5</span>.<br>
+        מה הסיכוי לנצח <strong>במשחק אחד בדיוק</strong>?</p>
+        <div class="input-row">
+          <input type="number" step="0.01" id="q3-in" placeholder="למשל: 0.5" />
+          <button class="btn btn-primary" onclick="checkNumeric('q3-in', 0.5, 'q3-fb', 'כל הכבוד! 0.3 + 0.2 = 0.5.', 'בדקו את 2 האפשרויות: (ניצחון וגם הפסד) או (הפסד וגם ניצחון).')">בדוק</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="toggleBox('q3-hint')">רמז</button>
+          <button class="btn btn-secondary" onclick="toggleBox('q3-sol')">פתרון מלא</button>
+        </div>
+        <div class="reveal-box hint" id="q3-hint">ניצחון וגם הפסד (<span class="math">0.6 × 0.5</span>), <strong>או</strong> הפסד וגם ניצחון (<span class="math">0.4 × 0.5</span>). בסוף מחברים!</div>
+        <div class="reveal-box sol" id="q3-sol">
+          <span class="math">(0.6 × 0.5) + (0.4 × 0.5) = 0.3 + 0.2 = 0.5</span>
+        </div>
+        <div class="feedback" id="q3-fb"></div>
+      </div>
+
+      <div class="section-nav">
+        <button class="btn btn-secondary" onclick="goSection(1)">→ חזרה לארוחה</button>
+        <button class="btn btn-primary" onclick="goSection(0)">חזרה להתחלה</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const pills = document.querySelectorAll('.nav-pill');
+    const progressFill = document.getElementById('progressFill');
+
+    window.goSection = function(index) {
+      sections.forEach((sec, i) => sec.classList.toggle('active', i === index));
+      pills.forEach((pill, i) => pill.classList.toggle('active', i === index));
+      progressFill.style.width = ((index + 1) / sections.length * 100) + '%';
+      window.scrollTo(0, 0);
+    };
+
+    window.checkQ = function(fbId, isCorrect, msgOk, msgErr) {
+      const fb = document.getElementById(fbId);
+      fb.className = isCorrect ? 'feedback ok' : 'feedback err';
+      fb.innerHTML = isCorrect ? msgOk : msgErr;
+    };
+
+    window.checkNumeric = function(inputId, expected, fbId, msgOk, msgErr) {
+      const raw = document.getElementById(inputId).value.trim().replace(',', '.');
+      const val = parseFloat(raw);
+      const fb = document.getElementById(fbId);
+      if (isNaN(val)) {
+        fb.className = 'feedback err';
+        fb.innerHTML = 'נא להקליד מספר עשרוני (למשל 0.4).';
+        return;
+      }
+      fb.className = Math.abs(val - expected) < 0.005 ? 'feedback ok' : 'feedback err';
+      fb.innerHTML = Math.abs(val - expected) < 0.005 ? msgOk : msgErr;
+    };
+
+    window.toggleBox = function(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    };
+
+    const mains = [
+      { name: 'פיצה', emoji: '🍕' },
+      { name: 'המבורגר', emoji: '🍔' },
+      { name: 'פסטה', emoji: '🍝' }
+    ];
+    const sides = [
+      { name: 'צ׳יפס', emoji: '🍟' },
+      { name: 'סלט', emoji: '🥗' }
+    ];
+
+    function buildGrid() {
+      const grid = document.getElementById('sampleGrid');
+      grid.innerHTML = '';
+      mains.forEach((m, i) => {
+        sides.forEach((s, j) => {
+          const cell = document.createElement('div');
+          cell.className = 'sample-cell';
+          cell.dataset.r = i;
+          cell.dataset.c = j;
+          cell.innerHTML = `<span class="emoji-pair">${m.emoji} ${s.emoji}</span>${m.name} + ${s.name}<br><span class="cell-prob"><span class="frac"><span class="num">1</span><span class="den">6</span></span></span>`;
+          grid.appendChild(cell);
+        });
+      });
+    }
+
+    window.highlightMode = function(mode) {
+      const cells = document.querySelectorAll('.sample-cell');
+      const info = document.getElementById('applet-info');
+      cells.forEach(cell => {
+        cell.classList.remove('highlight-and', 'highlight-mid', 'highlight-or');
+        const r = Number(cell.dataset.r); // 0=פיצה, 1=המבורגר, 2=פסטה
+        const c = Number(cell.dataset.c); // 0=צ'יפס, 1=סלט
+
+        if (mode === 'and-pizza' && r === 0 && c === 0) cell.classList.add('highlight-and');
+        else if (mode === 'and-burger' && r === 1 && c === 1) cell.classList.add('highlight-and');
+        else if (mode === 'and-pasta' && r === 2 && c === 0) cell.classList.add('highlight-and');
+        else if (mode === 'or-burgers' && r === 1) cell.classList.add('highlight-or');
+        else if (mode === 'or-mixed' && ((r === 0 && c === 0) || (r === 1 && c === 1))) cell.classList.add('highlight-or');
+      });
+
+      const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+      if (mode === 'and-pizza') {
+        info.innerHTML = `<strong>פיצה וגם צ׳יפס (כפל):</strong> ארוחה <strong>1</strong> מתוך 6 ← <span class="math">${frac(1,3)} × ${frac(1,2)} = ${frac(1,6)}</span>`;
+      } else if (mode === 'and-burger') {
+        info.innerHTML = `<strong>המבורגר וגם סלט (כפל):</strong> ארוחה <strong>1</strong> מתוך 6 ← <span class="math">${frac(1,3)} × ${frac(1,2)} = ${frac(1,6)}</span>`;
+      } else if (mode === 'and-pasta') {
+        info.innerHTML = `<strong>פסטה וגם צ׳יפס (כפל):</strong> ארוחה <strong>1</strong> מתוך 6 ← <span class="math">${frac(1,3)} × ${frac(1,2)} = ${frac(1,6)}</span>`;
+      } else if (mode === 'or-burgers') {
+        info.innerHTML = `<strong>המבורגר+צ׳יפס או המבורגר+סלט (חיבור):</strong> <strong>2</strong> ארוחות מתוך 6 ← <span class="math">${frac(1,6)} + ${frac(1,6)} = ${frac(2,6)} = ${frac(1,3)}</span>`;
+      } else if (mode === 'or-mixed') {
+        info.innerHTML = `<strong>פיצה+צ׳יפס או המבורגר+סלט (חיבור):</strong> <strong>2</strong> ארוחות מתוך 6 ← <span class="math">${frac(1,6)} + ${frac(1,6)} = ${frac(2,6)} = ${frac(1,3)}</span>`;
+      } else {
+        info.innerHTML = 'לחצו על כפתור כדי לסמן בטבלה ולראות את החישוב.';
+      }
+    };
+
+    buildGrid();
+  </script>
+</body>
+</html>
