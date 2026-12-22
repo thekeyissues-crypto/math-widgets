@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סדרה חשבונית – האיבר הכללי | שאלון 472</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Heebo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', 'Cambria Math', 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .formula-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'Cambria Math', serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-pill {
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill.active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .option-btn {
+      transition: all 0.15s ease;
+      text-align: right;
+    }
+
+    .option-btn.selected {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #991b1b;
+    }
+
+    input[type="range"] {
+      accent-color: #1d4ed8;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Sticky Header & Progress -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div>
+          <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 ml-2">שאלון 472 • 4 יח"ל</span>
+          <h1 class="inline-block text-lg sm:text-xl font-extrabold text-slate-900">סדרה חשבונית: הפרש הסדרה והאיבר הכללי</h1>
+        </div>
+        <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+          <span>התקדמות:</span>
+          <span id="progress-label" class="text-blue-700 font-bold">0 / 7 משימות</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-2.5">
+        <div id="progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Quick Section Navigation -->
+      <nav aria-label="ניווט בין שלבי הלמידה" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm">
+        <a href="#sec-intro" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">1. פתיחה</a>
+        <a href="#sec-diff" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">2. הפרש הסדרה</a>
+        <a href="#sec-applet" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">3. יישומון חקירה</a>
+        <a href="#sec-formula" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">4. האיבר הכללי</a>
+        <a href="#sec-practice" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">5. תרגול 472</a>
+        <a href="#sec-summary" class="nav-pill px-3 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-blue-50 text-slate-700">6. סיכום</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- SECTION 1: CURIOSITY HOOK -->
+    <section id="sec-intro" class="step-card p-5 sm:p-7 scroll-mt-28">
+      <div class="flex items-center gap-2 text-blue-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">1</span>
+        <span>פתיחה מעוררת סקרנות</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">כמה כיסאות יש בשורה העשירית באולם?</h2>
+      <p class="text-slate-700 mb-4">
+        באולם קולנוע מתוכננות השורות בצורת טרפז כדי שלכל צופה תהיה ראות טובה:
+        בשורה ה-1 יש <strong>18 כיסאות</strong>, בשורה ה-2 יש <strong>22 כיסאות</strong>, בשורה ה-3 יש <strong>26 כיסאות</strong>, וכן הלאה — בכל שורה נוספים בדיוק 4 כיסאות.
+      </p>
+
+      <!-- Visual mini-diagram of rows -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 flex flex-wrap items-center justify-around gap-3 text-center">
+        <div class="px-3 py-2 bg-white rounded-lg border border-slate-200">
+          <div class="text-xs text-slate-500">שורה 1</div>
+          <div class="text-lg font-bold text-blue-700">18</div>
+        </div>
+        <div class="text-teal-700 font-bold text-sm">+4 &larr;</div>
+        <div class="px-3 py-2 bg-white rounded-lg border border-slate-200">
+          <div class="text-xs text-slate-500">שורה 2</div>
+          <div class="text-lg font-bold text-blue-700">22</div>
+        </div>
+        <div class="text-teal-700 font-bold text-sm">+4 &larr;</div>
+        <div class="px-3 py-2 bg-white rounded-lg border border-slate-200">
+          <div class="text-xs text-slate-500">שורה 3</div>
+          <div class="text-lg font-bold text-blue-700">26</div>
+        </div>
+        <div class="text-slate-400 font-bold">...</div>
+        <div class="px-3 py-2 bg-blue-50 rounded-lg border border-blue-200">
+          <div class="text-xs text-blue-700 font-semibold">שורה 10</div>
+          <div class="text-lg font-extrabold text-blue-900">?</div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+        <p class="font-bold text-slate-900 mb-2">לפני שנכיר נוסחה — נסו לשער:</p>
+        <p class="text-sm text-slate-700 mb-3">כמה כיסאות יש בשורה ה-10? (נסו לחשוב כמה פעמים הוספנו 4 החל מהשורה ה-1)</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="intro-input" type="number" inputmode="numeric" placeholder="הקלידו מספר..." class="w-40 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button id="intro-check-btn" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">בדיקת השערה</button>
+        </div>
+        <div id="intro-feedback" class="hidden mt-3 text-sm rounded-lg p-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DEFINITION & COMMON DIFFERENCE -->
+    <section id="sec-diff" class="step-card p-5 sm:p-7 scroll-mt-28">
+      <div class="flex items-center gap-2 text-blue-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">2</span>
+        <span>הקנייה מדורגת • שלב א'</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">מהי סדרה חשבונית ומהו ההפרש (<span class="math-ltr">d</span>)?</h2>
+
+      <p class="text-slate-700 mb-3">
+        <strong>סדרה חשבונית</strong> היא סדרת מספרים שבה ההפרש בין כל איבר (החל מהאיבר השני) לבין האיבר שלפניו הוא <strong>מספר קבוע</strong>. המספר הקבוע נקרא <strong>הפרש הסדרה</strong> ומסומן באות <span class="math-ltr">d</span>.
+      </p>
+
+      <div class="formula-box mb-4">
+        a<sub>n+1</sub> &minus; a<sub>n</sub> = d
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3 mb-5 text-sm">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-bold text-emerald-900">כאשר <span class="math-ltr">d &gt; 0</span></div>
+          <div class="text-emerald-800">הסדרה <strong>עולה</strong> (כל איבר גדול מקודמו).</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+          <div class="font-bold text-rose-900">כאשר <span class="math-ltr">d &lt; 0</span></div>
+          <div class="text-rose-800">הסדרה <strong>יורדת</strong> (כל איבר קטן מקודמו).</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+          <div class="font-bold text-slate-900">כאשר <span class="math-ltr">d = 0</span></div>
+          <div class="text-slate-700">הסדרה <strong>קבועה</strong> (כל האיברים שווים).</div>
+        </div>
+      </div>
+
+      <!-- Common Mistake Callout -->
+      <div class="bg-amber-50 border-r-4 border-amber-500 rounded-xl p-4 mb-5">
+        <div class="font-bold text-amber-900 mb-1">טעות נפוצה שכדאי להימנע ממנה:</div>
+        <ul class="text-sm text-amber-900 list-disc list-inside space-y-1">
+          <li><strong>סדר החיסור:</strong> תמיד מחסרים <em>איבר קודם</em> מתוך <em>האיבר הבא אחריו</em> (<span class="math-ltr">a<sub>2</sub> &minus; a<sub>1</sub></span>), ולא להפך! חיסור הפוך הופך את הסימן של <span class="math-ltr">d</span>.</li>
+          <li><strong>לא מספיק לבדוק זוג אחד:</strong> כדי להחליט שסדרה היא חשבונית, חייבים לבדוק שההפרש נשמר קבוע בין כל האיברים הנתונים (או להוכיח זאת באופן כללי לכל <span class="math-ltr">n</span>).</li>
+        </ul>
+      </div>
+
+      <!-- Worked Example 1 -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+        <div class="text-xs font-bold uppercase tracking-wide text-teal-700 mb-1">דוגמה פתורה 1</div>
+        <p class="font-bold text-slate-900 mb-2">בדקו אילו מבין הסדרות הבאות היא סדרה חשבונית, ומצאו את <span class="math-ltr">d</span>:</p>
+        <div class="space-y-3 text-sm text-slate-800">
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-semibold mb-1">א. הסדרה: <span class="math-ltr">7, 3, -1, -5, ...</span></div>
+            <div>נבדוק את ההפרשים בין איברים סמוכים:</div>
+            <div class="mt-1 space-y-0.5 text-slate-700">
+              <div><span class="math-ltr">a<sub>2</sub> &minus; a<sub>1</sub> = 3 &minus; 7 = -4</span></div>
+              <div><span class="math-ltr">a<sub>3</sub> &minus; a<sub>2</sub> = -1 &minus; 3 = -4</span></div>
+              <div><span class="math-ltr">a<sub>4</sub> &minus; a<sub>3</sub> = -5 &minus; (-1) = -4</span></div>
+            </div>
+            <div class="mt-1.5 font-semibold text-emerald-700">מסקנה: ההפרש קבוע ושווה ל-<span class="math-ltr">-4</span>, לכן זוהי סדרה חשבונית יורדת עם <span class="math-ltr">d = -4</span>.</div>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-semibold mb-1">ב. הסדרה: <span class="math-ltr">2, 4, 8, 16, ...</span></div>
+            <div class="text-slate-700">
+              <span class="math-ltr">4 &minus; 2 = 2</span>, ואילו <span class="math-ltr">8 &minus; 4 = 4</span>.
+            </div>
+            <div class="mt-1 font-semibold text-rose-700">מסקנה: ההפרש אינו קבוע (<span class="math-ltr">2 &ne; 4</span>), לכן הסדרה אינה חשבונית.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check Understanding 1 -->
+      <div id="q-container-exp1" class="border border-blue-200 bg-blue-50/50 rounded-xl p-4"></div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE EXPLORATION APPLET -->
+    <section id="sec-applet" class="step-card p-5 sm:p-7 scroll-mt-28">
+      <div class="flex items-center gap-2 text-teal-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center">3</span>
+        <span>המחשה אינטראקטיבית • חקירת הקשר בין <span class="math-ltr">a<sub>1</sub></span>, <span class="math-ltr">d</span> והגרף</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">איך נולדת נוסחת האיבר הכללי?</h2>
+      <p class="text-sm text-slate-700 mb-4">
+        שנו את המחוונים כדי לראות כיצד כל איבר מתקבל מקודמו על ידי קפיצות קבועות של <span class="math-ltr">d</span>, וכיצד הסדרה נראית על מערכת צירים.
+      </p>
+
+      <!-- Sliders Controls -->
+      <div class="grid sm:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <label for="slider-a1">איבר ראשון (<span class="math-ltr">a<sub>1</sub></span>)</label>
+            <span id="val-a1" class="math-ltr text-blue-700 font-bold">2</span>
+          </div>
+          <input id="slider-a1" type="range" min="-8" max="15" step="1" value="2" class="w-full cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <label for="slider-d">הפרש הסדרה (<span class="math-ltr">d</span>)</label>
+            <span id="val-d" class="math-ltr text-teal-700 font-bold">3</span>
+          </div>
+          <input id="slider-d" type="range" min="-4" max="5" step="1" value="3" class="w-full cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <label for="slider-n">אינדקס האיבר (<span class="math-ltr">n</span>)</label>
+            <span id="val-n" class="math-ltr text-indigo-700 font-bold">5</span>
+          </div>
+          <input id="slider-n" type="range" min="1" max="8" step="1" value="5" class="w-full cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- Visual Output: Sequence Strip + SVG Graph -->
+      <div class="grid lg:grid-cols-2 gap-5 mb-5">
+        <!-- Sequence Terms & Jumps -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm mb-3">האיברים וה"קפיצות" מ-<span class="math-ltr">a<sub>1</sub></span> עד <span class="math-ltr" id="lbl-target-an">a<sub>5</sub></span>:</h3>
+            <div id="applet-terms" class="flex flex-wrap items-center gap-2 mb-4" dir="ltr"></div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm space-y-1">
+            <div class="font-bold text-blue-900">פירוק החישוב:</div>
+            <div id="applet-breakdown" class="math-ltr text-blue-800 text-base"></div>
+            <div id="applet-jumps-note" class="text-xs text-slate-600"></div>
+          </div>
+        </div>
+
+        <!-- SVG Coordinate Graph -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-slate-800 text-sm">ייצוג גרפי: נקודות <span class="math-ltr">(n, a<sub>n</sub>)</span></h3>
+            <span class="text-xs text-slate-500">שימו לב: נקודות בדידות על קו ישר</span>
+          </div>
+          <svg id="applet-svg" viewBox="0 0 360 220" class="w-full h-52 bg-slate-50 rounded-lg border border-slate-100" aria-label="גרף נקודות של הסדרה החשבונית"></svg>
+        </div>
+      </div>
+
+      <!-- Discovery Tasks inside Applet -->
+      <div class="bg-teal-50 border border-teal-200 rounded-xl p-4">
+        <div class="font-bold text-teal-900 text-sm mb-2">משימת גילוי קצרה בעזרת היישומון:</div>
+        <ol class="text-sm text-teal-900 list-decimal list-inside space-y-1.5 mb-3">
+          <li>הזיזו את <span class="math-ltr">n</span> ל-<span class="math-ltr">6</span>. כמה חצים (קפיצות של <span class="math-ltr">d</span>) מופיעים בין <span class="math-ltr">a<sub>1</sub></span> לבין <span class="math-ltr">a<sub>6</sub></span>?</li>
+          <li>שנו את <span class="math-ltr">d</span> לערך שלילי (למשל <span class="math-ltr">-2</span>). מה קורה לכיוון הנקודות בגרף?</li>
+        </ol>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-teal-950">כמה קפיצות של <span class="math-ltr">d</span> יש כדי להגיע מ-<span class="math-ltr">a<sub>1</sub></span> אל <span class="math-ltr">a<sub>n</sub></span>?</span>
+          <button type="button" data-disc="n" class="disc-btn px-3 py-1.5 rounded-lg border border-teal-300 bg-white hover:bg-teal-100 text-sm font-semibold"><span class="math-ltr">n</span> קפיצות</button>
+          <button type="button" data-disc="n-1" class="disc-btn px-3 py-1.5 rounded-lg border border-teal-300 bg-white hover:bg-teal-100 text-sm font-semibold"><span class="math-ltr">n &minus; 1</span> קפיצות</button>
+          <button type="button" data-disc="n+1" class="disc-btn px-3 py-1.5 rounded-lg border border-teal-300 bg-white hover:bg-teal-100 text-sm font-semibold"><span class="math-ltr">n + 1</span> קפיצות</button>
+        </div>
+        <div id="disc-feedback" class="hidden mt-3 text-sm rounded-lg p-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GENERAL TERM FORMULA & 472 INSIGHTS -->
+    <section id="sec-formula" class="step-card p-5 sm:p-7 scroll-mt-28">
+      <div class="flex items-center gap-2 text-blue-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">4</span>
+        <span>הקנייה מדורגת • שלב ב': נוסחת האיבר הכללי</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">נוסחת האיבר הכללי (<span class="math-ltr">a<sub>n</sub></span>)</h2>
+
+      <p class="text-slate-700 mb-3">
+        כדי להגיע מהאיבר הראשון <span class="math-ltr">a<sub>1</sub></span> אל האיבר במקום ה-<span class="math-ltr">n</span>, עלינו לבצע בדיוק <strong><span class="math-ltr">n &minus; 1</span></strong> קפיצות שוות בגודל <span class="math-ltr">d</span>. מכאן מתקבלת הנוסחה המרכזית:
+      </p>
+
+      <div class="formula-box mb-4">
+        a<sub>n</sub> = a<sub>1</sub> + (n &minus; 1) &middot; d
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 mb-5 text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900 mb-1">משמעות המשתנים:</div>
+          <ul class="space-y-1 text-slate-700">
+            <li><span class="math-ltr">a<sub>1</sub></span> – האיבר הראשון בסדרה.</li>
+            <li><span class="math-ltr">d</span> – הפרש הסדרה הקבוע.</li>
+            <li><span class="math-ltr">n</span> – <strong>המיקום</strong> בסדרה (מספר טבעי: <span class="math-ltr">1, 2, 3, ...</span>).</li>
+            <li><span class="math-ltr">a<sub>n</sub></span> – <strong>הערך</strong> של האיבר במקום ה-<span class="math-ltr">n</span>.</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="font-bold text-amber-900 mb-1">כלל זהב לשאלון 472:</div>
+          <p class="text-amber-900">
+            המיקום <span class="math-ltr">n</span> חייב להיות <strong>מספר טבעי שלם וחיובי</strong>!
+            אם בבדיקה האם מספר נתון שייך לסדרה מתקבל שבר (כמו <span class="math-ltr">21.5</span>) או מספר שלילי — המספר <strong>אינו</strong> איבר בסדרה.
+          </p>
+        </div>
+      </div>
+
+      <!-- Worked Example 2 -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+        <div class="text-xs font-bold uppercase tracking-wide text-teal-700 mb-1">דוגמה פתורה 2</div>
+        <p class="font-bold text-slate-900 mb-2">נתונה הסדרה החשבונית: <span class="math-ltr">-4, 1, 6, ...</span></p>
+        <div class="space-y-3 text-sm text-slate-800">
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">א. מצאו את האיבר ה-15 (<span class="math-ltr">a<sub>15</sub></span>).</div>
+            <div class="text-slate-700 space-y-1">
+              <div>נזהה נתונים: <span class="math-ltr">a<sub>1</sub> = -4</span>, וההפרש <span class="math-ltr">d = 1 &minus; (-4) = 5</span>.</div>
+              <div>נציב בנוסחה עבור <span class="math-ltr">n = 15</span>:</div>
+              <div class="font-semibold text-blue-800"><span class="math-ltr">a<sub>15</sub> = -4 + (15 &minus; 1) &middot; 5 = -4 + 14 &middot; 5 = -4 + 70 = 66</span></div>
+            </div>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">ב. האם המספר <span class="math-ltr">101</span> נמצא בסדרה? ואם כן, באיזה מקום?</div>
+            <div class="text-slate-700 space-y-1">
+              <div>נציב <span class="math-ltr">a<sub>n</sub> = 101</span> ונבדוק אם מתקבל <span class="math-ltr">n</span> טבעי שלם:</div>
+              <div><span class="math-ltr">101 = -4 + (n &minus; 1) &middot; 5</span></div>
+              <div><span class="math-ltr">105 = 5(n &minus; 1) &nbsp;&rArr;&nbsp; n &minus; 1 = 21 &nbsp;&rArr;&nbsp; n = 22</span></div>
+              <div class="font-semibold text-emerald-700">כיוון ש-<span class="math-ltr">22</span> הוא מספר טבעי שלם, המספר <span class="math-ltr">101</span> אכן נמצא בסדרה, והוא האיבר ה-22.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check Understanding 2 -->
+      <div id="q-container-exp2" class="border border-blue-200 bg-blue-50/50 rounded-xl p-4"></div>
+    </section>
+
+    <!-- SECTION 5: GRADED PRACTICE FOR 472 -->
+    <section id="sec-practice" class="step-card p-5 sm:p-7 scroll-mt-28">
+      <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-indigo-100 flex items-center justify-center">5</span>
+        <span>תרגול מדורג • רמת שאלון 472</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">בואו נתרגל מהקל למאתגר</h2>
+      <p class="text-sm text-slate-700 mb-5">
+        פתרו את 5 השאלות הבאות. בכל שאלה תוכלו להיעזר ברמז מדורג, לקבל משוב מוסבר על טעויות, ולצפות בפתרון המלא.
+      </p>
+
+      <div id="practice-list" class="space-y-6"></div>
+    </section>
+
+    <!-- SECTION 6: SUMMARY & REFLECTION -->
+    <section id="sec-summary" class="step-card p-5 sm:p-7 scroll-mt-28 bg-gradient-to-b from-white to-slate-50">
+      <div class="flex items-center gap-2 text-slate-700 font-bold text-sm mb-2">
+        <span class="w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center">6</span>
+        <span>סיכום ורפלקציה</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">ריכוז הרעיונות המרכזיים</h2>
+
+      <div class="grid sm:grid-cols-2 gap-4 mb-5 text-sm">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="font-bold text-blue-800 mb-2">נוסחאות וכללים לזכור</div>
+          <ul class="space-y-1.5 text-slate-700">
+            <li>• הפרש הסדרה: <span class="math-ltr">d = a<sub>n+1</sub> &minus; a<sub>n</sub></span></li>
+            <li>• נוסחת האיבר הכללי: <span class="math-ltr">a<sub>n</sub> = a<sub>1</sub> + (n &minus; 1)d</span></li>
+            <li>• האינדקס <span class="math-ltr">n</span> הוא תמיד מספר טבעי שלם חיובי (<span class="math-ltr">1, 2, 3, ...</span>).</li>
+            <li>• בגרף <span class="math-ltr">(n, a<sub>n</sub>)</span> הנקודות יושבות על קו ישר ששיפועו <span class="math-ltr">d</span>.</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="font-bold text-teal-800 mb-2">מה למדנו לשאלון 472?</div>
+          <ul class="space-y-1.5 text-slate-700">
+            <li>• איך למצוא <span class="math-ltr">a<sub>1</sub></span> ו-<span class="math-ltr">d</span> כשנתונים שני איברים בסדרה.</li>
+            <li>• איך לבדוק אם מספר נתון שייך לסדרה (בדיקת שלמות <span class="math-ltr">n</span>).</li>
+            <li>• איך למצוא איבר שלילי/חיובי ראשון באמצעות אי-שוויון.</li>
+            <li>• איך להוכיח שסדרה היא חשבונית לפי <span class="math-ltr">a<sub>n+1</sub> &minus; a<sub>n</sub></span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mandatory Reflection Prompt -->
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-4">
+        <p class="font-bold text-blue-950 text-base leading-relaxed mb-3">
+          "חשוב לעצור ולחשוב: האם הבנתי את כל שלבי הלמידה? האם נשאר משהו שאינו ברור לי? אם כן, כדאי לרשום לעצמי את השאלה ולהביא אותה לשיעור בכיתה."
+        </p>
+        <div class="space-y-2 text-sm text-slate-800">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="refl-check w-4 h-4 rounded accent-blue-600" />
+            <span>אני יודע/ת למצוא את הפרש הסדרה <span class="math-ltr">d</span> ולהימנע מהיפוך סימן.</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="refl-check w-4 h-4 rounded accent-blue-600" />
+            <span>אני מבין/ה למה בנוסחת האיבר הכללי כתוב <span class="math-ltr">(n &minus; 1)</span> ולא <span class="math-ltr">n</span>.</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="refl-check w-4 h-4 rounded accent-blue-600" />
+            <span>אני יודע/ת להבחין בין המיקום <span class="math-ltr">n</span> לבין הערך <span class="math-ltr">a<sub>n</sub></span>.</span>
+          </label>
+        </div>
+        <div class="mt-4">
+          <label for="student-note" class="block text-xs font-bold text-blue-900 mb-1">שאלה או נקודה שארשום לעצמי לשיעור (אופציונלי, נשמר בדפדפן):</label>
+          <textarea id="student-note" rows="2" placeholder="למשל: לחזור בכיתה על מציאת האיבר השלילי הראשון..." class="w-full p-2.5 rounded-lg border border-blue-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const completedSet = new Set();
+      const TOTAL_TASKS = 7;
+
+      function updateProgress() {
+        const count = completedSet.size;
+        const pct = Math.min(100, Math.round((count / TOTAL_TASKS) * 100));
+        const labelEl = document.getElementById('progress-label');
+        const barEl = document.getElementById('progress-bar');
+        if (labelEl) labelEl.textContent = `${count} / ${TOTAL_TASKS} משימות`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      }
+
+      // 1. Intro Curiosity Check
+      const introBtn = document.getElementById('intro-check-btn');
+      const introInput = document.getElementById('intro-input');
+      const introFeedback = document.getElementById('intro-feedback');
+
+      introBtn.addEventListener('click', function () {
+        const raw = introInput.value.trim();
+        if (!raw) {
+          introFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+          introFeedback.textContent = 'הקלידו מספר כדי לבדוק את ההשערה שלכם.';
+          return;
+        }
+        const val = Number(raw);
+        if (val === 54) {
+          introFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+          introFeedback.innerHTML = '<strong>מדויק! 54 כיסאות.</strong> כדי להגיע משורה 1 לשורה 10, הוספנו 4 בדיוק 9 פעמים: <span class="math-ltr">18 + 9 &middot; 4 = 54</span>. זה בדיוק הרעיון של נוסחת האיבר הכללי שנלמד בהמשך!';
+        } else if (val === 58) {
+          introFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+          introFeedback.innerHTML = '<strong>כמעט!</strong> חישבתם <span class="math-ltr">18 + 10 &middot; 4 = 58</span>, אבל בשורה ה-1 כבר יש 18 כיסאות! כדי להגיע לשורה ה-10 מבצעים רק <strong>9</strong> קפיצות של 4 (<span class="math-ltr">18 + 9 &middot; 4 = 54</span>).';
+        } else {
+          introFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-rose-50 border border-rose-200 text-rose-900 fade-in';
+          introFeedback.innerHTML = '<strong>לא בדיוק.</strong> רמז: בשורה 1 יש 18 כיסאות. כדי להגיע משורה 1 לשורה 10, כמה פעמים צריך להוסיף 4? נסו לחשב <span class="math-ltr">18 + 9 &middot; 4</span>.';
+        }
+      });
+
+      // 2. Interactive Applet (SVG + Terms)
+      const sliderA1 = document.getElementById('slider-a1');
+      const sliderD = document.getElementById('slider-d');
+      const sliderN = document.getElementById('slider-n');
+      const valA1 = document.getElementById('val-a1');
+      const valD = document.getElementById('val-d');
+      const valN = document.getElementById('val-n');
+      const termsEl = document.getElementById('applet-terms');
+      const breakdownEl = document.getElementById('applet-breakdown');
+      const jumpsNoteEl = document.getElementById('applet-jumps-note');
+      const targetLbl = document.getElementById('lbl-target-an');
+      const svgEl = document.getElementById('applet-svg');
+
+      function renderApplet() {
+        const a1 = Number(sliderA1.value);
+        const d = Number(sliderD.value);
+        const n = Number(sliderN.value);
+
+        valA1.textContent = a1;
+        valD.textContent = d;
+        valN.textContent = n;
+        targetLbl.innerHTML = `a<sub>${n}</sub>`;
+
+        const terms = [];
+        for (let k = 1; k <= 8; k++) {
+          terms.push(a1 + (k - 1) * d);
+        }
+
+        let html = '';
+        for (let k = 1; k <= n; k++) {
+          const val = terms[k - 1];
+          const isTarget = k === n;
+          const badgeClass = isTarget
+            ? 'bg-blue-600 text-white border-blue-700 shadow-sm'
+            : k === 1
+            ? 'bg-indigo-50 text-indigo-900 border-indigo-300'
+            : 'bg-slate-50 text-slate-800 border-slate-200';
+          html += `<div class="flex flex-col items-center px-2.5 py-1.5 rounded-lg border ${badgeClass}">
+            <span class="text-[10px] opacity-80">a<sub>${k}</sub></span>
+            <span class="font-bold text-sm">${val}</span>
+          </div>`;
+          if (k < n) {
+            const signD = d >= 0 ? `+${d}` : `${d}`;
+            html += `<div class="flex flex-col items-center text-teal-700 font-bold text-xs">
+              <span>${signD}</span>
+              <span>&rarr;</span>
+            </div>`;
+          }
+        }
+        termsEl.innerHTML = html;
+
+        const targetVal = a1 + (n - 1) * d;
+        const dStr = d < 0 ? `(${d})` : `${d}`;
+        breakdownEl.innerHTML = `a<sub>${n}</sub> = ${a1} + (${n} &minus; 1) &middot; ${dStr} = ${targetVal}`;
+        jumpsNoteEl.textContent = n === 1
+          ? 'באיבר הראשון (n = 1) עדיין אין קפיצות של d.'
+          : `כדי להגיע ל-a_${n}, התחלנו מ-${a1} וביצענו ${n - 1} קפיצות של ${d}.`;
+
+        const W = 360;
+        const H = 220;
+        const padL = 38;
+        const padR = 16;
+        const padT = 18;
+        const padB = 28;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minY = Math.min(-15, ...terms) - 4;
+        const maxY = Math.max(25, ...terms) + 4;
+        const rangeY = Math.max(1, maxY - minY);
+
+        const toX = (k) => padL + ((k - 0.5) / 8.5) * plotW;
+        const toY = (y) => padT + ((maxY - y) / rangeY) * plotH;
+        const yZero = toY(0);
+
+        let svgContent = '';
+        const stepGrid = rangeY > 50 ? 20 : 10;
+        const startGrid = Math.ceil(minY / stepGrid) * stepGrid;
+        for (let gy = startGrid; gy <= maxY; gy += stepGrid) {
+          const py = toY(gy);
+          svgContent += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#e2e8f0" stroke-width="1" />`;
+          svgContent += `<text x="${padL - 6}" y="${py + 3}" text-anchor="end" font-size="9" fill="#64748b">${gy}</text>`;
+        }
+
+        if (yZero >= padT && yZero <= H - padB) {
+          svgContent += `<line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="#94a3b8" stroke-width="1.5" />`;
+        }
+        svgContent += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1.5" />`;
+
+        const x1 = toX(1), y1 = toY(terms[0]);
+        const x8 = toX(8), y8 = toY(terms[7]);
+        svgContent += `<line x1="${x1}" y1="${y1}" x2="${x8}" y2="${y8}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />`;
+
+        for (let k = 1; k <= 8; k++) {
+          const cx = toX(k);
+          const cy = toY(terms[k - 1]);
+          const isSelected = k === n;
+          const isWithin = k <= n;
+          const fill = isSelected ? '#1d4ed8' : isWithin ? '#0f766e' : '#cbd5e1';
+          const r = isSelected ? 5.5 : 4;
+          svgContent += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" />`;
+          svgContent += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="10" font-weight="${isSelected ? '700' : '500'}" fill="${isSelected ? '#1d4ed8' : '#64748b'}">${k}</text>`;
+          if (isSelected) {
+            svgContent += `<text x="${cx}" y="${cy - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">(${k}, ${terms[k - 1]})</text>`;
+          }
+        }
+
+        svgEl.innerHTML = svgContent;
+      }
+
+      sliderA1.addEventListener('input', renderApplet);
+      sliderD.addEventListener('input', renderApplet);
+      sliderN.addEventListener('input', renderApplet);
+      renderApplet();
+
+      // Discovery mini-check
+      const discBtns = document.querySelectorAll('.disc-btn');
+      const discFeedback = document.getElementById('disc-feedback');
+      discBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const ans = btn.getAttribute('data-disc');
+          if (ans === 'n-1') {
+            discFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+            discFeedback.innerHTML = '<strong>נכון מאוד!</strong> כדי להגיע מהאיבר ה-1 אל האיבר ה-<span class="math-ltr">n</span> מבצעים <span class="math-ltr">n &minus; 1</span> קפיצות של <span class="math-ltr">d</span> (כי האיבר ה-1 כבר נתון כנקודת ההתחלה).';
+          } else {
+            discFeedback.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+            discFeedback.innerHTML = '<strong>בדקו שוב ביישומון למעלה:</strong> הציבו <span class="math-ltr">n = 4</span> וספרו כמה חצים מופיעים בין <span class="math-ltr">a<sub>1</sub></span> ל-<span class="math-ltr">a<sub>4</sub></span>. תמיד יש קפיצה אחת פחות ממספר האיבר!';
+          }
+        });
+      });
+
+      // 3. Reusable Interactive Question Builder
+      function mountQuestion(container, q) {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-xl p-4 sm:p-5';
+
+        let hintLevel = 0;
+        let selectedOption = null;
+
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${q.badgeClass}">${q.badge}</span>
+            <span id="status-${q.id}" class="text-xs font-semibold text-slate-400">טרם נפתר</span>
+          </div>
+          <p class="font-bold text-slate-900 mb-3">${q.prompt}</p>
+        `;
+
+        let inputHtml = '';
+        if (q.type === 'mcq') {
+          inputHtml = `<div class="grid sm:grid-cols-2 gap-2.5 mb-3" id="opts-${q.id}">` +
+            q.options.map((opt, idx) => `
+              <button type="button" data-idx="${idx}" class="option-btn px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-sm text-slate-800">
+                ${opt.label}
+              </button>
+            `).join('') +
+            `</div>`;
+        } else {
+          inputHtml = `
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <input id="inp-${q.id}" type="text" inputmode="decimal" placeholder="${q.placeholder || 'הקלידו תשובה...'}" class="w-48 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          `;
+        }
+
+        const controlsHtml = `
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="check-${q.id}" type="button" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">בדיקה</button>
+            <button id="hint-${q.id}" type="button" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-medium">רמז</button>
+            <button id="sol-${q.id}" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium">הצג פתרון מלא</button>
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-3 text-sm rounded-lg p-3"></div>
+          <div id="hintbox-${q.id}" class="hidden mt-2 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900"></div>
+          <div id="solbox-${q.id}" class="hidden mt-2 text-sm rounded-lg p-3 bg-slate-50 border border-slate-200 text-slate-800"></div>
+        `;
+
+        card.innerHTML = headerHtml + inputHtml + controlsHtml;
+        container.appendChild(card);
+
+        const fbEl = document.getElementById(`fb-${q.id}`);
+        const hintEl = document.getElementById(`hintbox-${q.id}`);
+        const solEl = document.getElementById(`solbox-${q.id}`);
+        const statusEl = document.getElementById(`status-${q.id}`);
+
+        if (q.type === 'mcq') {
+          const optBtns = card.querySelectorAll('.option-btn');
+          optBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              optBtns.forEach((x) => x.classList.remove('selected', 'correct', 'wrong'));
+              b.classList.add('selected');
+              selectedOption = Number(b.getAttribute('data-idx'));
+            });
+          });
+        }
+
+        document.getElementById(`check-${q.id}`).addEventListener('click', function () {
+          if (q.type === 'mcq') {
+            if (selectedOption === null) {
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+              fbEl.textContent = 'בחרו אחת מהאפשרויות לפני הבדיקה.';
+              return;
+            }
+            const chosen = q.options[selectedOption];
+            const optBtns = card.querySelectorAll('.option-btn');
+            optBtns.forEach((x) => x.classList.remove('correct', 'wrong'));
+            if (chosen.isCorrect) {
+              optBtns[selectedOption].classList.add('correct');
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+              fbEl.innerHTML = chosen.feedback;
+              statusEl.textContent = 'הושלם בהצלחה ✓';
+              statusEl.className = 'text-xs font-bold text-emerald-700';
+              completedSet.add(q.id);
+              updateProgress();
+            } else {
+              optBtns[selectedOption].classList.add('wrong');
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-rose-50 border border-rose-200 text-rose-900 fade-in';
+              fbEl.innerHTML = chosen.feedback + ' <strong>נסו שוב!</strong>';
+            }
+          } else {
+            const raw = document.getElementById(`inp-${q.id}`).value.trim().replace(',', '.');
+            if (!raw) {
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+              fbEl.textContent = 'הקלידו תשובה מספרית לפני הבדיקה.';
+              return;
+            }
+            const num = Number(raw);
+            if (Number.isNaN(num)) {
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-amber-50 border border-amber-200 text-amber-900 fade-in';
+              fbEl.textContent = 'יש להזין מספר תקין (למשל -2.5 או 13).';
+              return;
+            }
+            const res = q.validate(num);
+            if (res.ok) {
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+              fbEl.innerHTML = res.msg;
+              statusEl.textContent = 'הושלם בהצלחה ✓';
+              statusEl.className = 'text-xs font-bold text-emerald-700';
+              completedSet.add(q.id);
+              updateProgress();
+            } else {
+              fbEl.className = 'mt-3 text-sm rounded-lg p-3 bg-rose-50 border border-rose-200 text-rose-900 fade-in';
+              fbEl.innerHTML = res.msg + ' <strong>נסו שוב!</strong>';
+            }
+          }
+        });
+
+        document.getElementById(`hint-${q.id}`).addEventListener('click', function () {
+          if (hintLevel < q.hints.length) {
+            hintLevel++;
+          }
+          hintEl.classList.remove('hidden');
+          hintEl.classList.add('fade-in');
+          hintEl.innerHTML = `<strong>רמז ${hintLevel} מתוך ${q.hints.length}:</strong> ${q.hints[hintLevel - 1]}`;
+        });
+
+        document.getElementById(`sol-${q.id}`).addEventListener('click', function () {
+          const isHidden = solEl.classList.contains('hidden');
+          if (isHidden) {
+            solEl.classList.remove('hidden');
+            solEl.classList.add('fade-in');
+            solEl.innerHTML = `<strong>פתרון מלא:</strong><div class="mt-1 space-y-1">${q.solution}</div>`;
+            this.textContent = 'הסתר פתרון';
+          } else {
+            solEl.classList.add('hidden');
+            this.textContent = 'הצג פתרון מלא';
+          }
+        });
+      }
+
+      // Mount Check Understanding 1 (inside Section 2)
+      mountQuestion(document.getElementById('q-container-exp1'), {
+        id: 'exp1',
+        type: 'numeric',
+        badge: 'התנסות עצמאית 1',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        prompt: 'נתונה הסדרה החשבונית: <span class="math-ltr">12, 9.5, 7, 4.5, ...</span> מהו הפרש הסדרה (<span class="math-ltr">d</span>)?',
+        placeholder: 'למשל: -2.5',
+        hints: [
+          'בחרו שני איברים סמוכים, למשל <span class="math-ltr">a<sub>1</sub> = 12</span> ו-<span class="math-ltr">a<sub>2</sub> = 9.5</span>.',
+          'זכרו לחסר בסדר הנכון: <span class="math-ltr">d = a<sub>2</sub> &minus; a<sub>1</sub> = 9.5 &minus; 12</span>.'
+        ],
+        validate: function (v) {
+          if (Math.abs(v - (-2.5)) < 1e-6) {
+            return { ok: true, msg: '<strong>מעולה!</strong> <span class="math-ltr">d = 9.5 &minus; 12 = -2.5</span>. כיוון שהסדרה יורדת, ההפרש שלילי.' };
+          }
+          if (Math.abs(v - 2.5) < 1e-6) {
+            return { ok: false, msg: 'שימו לב לסימן! חיסרתם <span class="math-ltr">12 &minus; 9.5</span> במקום <span class="math-ltr">9.5 &minus; 12</span>. הסדרה יורדת ולכן <span class="math-ltr">d</span> חייב להיות שלילי.' };
+          }
+          return { ok: false, msg: 'ההפרש לא מתאים. בדקו כמה יורדים כדי לעבור מ-<span class="math-ltr">12</span> ל-<span class="math-ltr">9.5</span>.' };
+        },
+        solution: 'נחסר איבר קודם מהאיבר שאחריו: <span class="math-ltr">d = 9.5 &minus; 12 = -2.5</span>. נוודא שההפרש נשמר: <span class="math-ltr">7 &minus; 9.5 = -2.5</span>.'
+      });
+
+      // Mount Check Understanding 2 (inside Section 4)
+      mountQuestion(document.getElementById('q-container-exp2'), {
+        id: 'exp2',
+        type: 'mcq',
+        badge: 'התנסות עצמאית 2',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        prompt: 'נתונה הסדרה החשבונית <span class="math-ltr">3, 7, 11, ...</span>. האם המספר <span class="math-ltr">85</span> נמצא בסדרה?',
+        options: [
+          { label: 'כן, הוא האיבר ה-21', isCorrect: false, feedback: 'בדקו שוב: <span class="math-ltr">a<sub>21</sub> = 3 + 20 &middot; 4 = 83</span>, ולא 85.' },
+          { label: 'כן, הוא האיבר ה-22', isCorrect: false, feedback: 'בדקו שוב: <span class="math-ltr">a<sub>22</sub> = 3 + 21 &middot; 4 = 87</span>, ולא 85.' },
+          { label: 'לא, כי מתקבל <span class="math-ltr">n = 21.5</span> שאינו שלם', isCorrect: true, feedback: '<strong>כל הכבוד!</strong> פתרון המשוואה נותן <span class="math-ltr">n = 21.5</span>, ומיקום בסדרה חייב להיות מספר טבעי שלם.' },
+          { label: 'לא, כי ההפרש <span class="math-ltr">d = 4</span> גדול מ-3', isCorrect: false, feedback: 'אין קשר בין גודל ההפרש לבין גודל <span class="math-ltr">a<sub>1</sub></span>. צריך לפתור משוואה עבור <span class="math-ltr">a<sub>n</sub> = 85</span>.' }
+        ],
+        hints: [
+          'זהו תחילה את <span class="math-ltr">a<sub>1</sub> = 3</span> ואת <span class="math-ltr">d = 4</span>, והציבו בנוסחה <span class="math-ltr">85 = 3 + 4(n &minus; 1)</span>.',
+          'פתרו את המשוואה: <span class="math-ltr">82 = 4(n &minus; 1)</span>. האם <span class="math-ltr">82</span> מתחלק ב-4 ללא שארית?'
+        ],
+        solution: 'נציב בנוסחת האיבר הכללי: <span class="math-ltr">85 = 3 + 4(n &minus; 1) &rArr; 82 = 4(n &minus; 1) &rArr; n &minus; 1 = 20.5 &rArr; n = 21.5</span>.<br>כיוון ש-<span class="math-ltr">n</span> אינו מספר טבעי שלם, המספר <span class="math-ltr">85</span> אינו איבר בסדרה.'
+      });
+
+      // 4. Graded Practice Questions (Section 5)
+      const practiceQuestions = [
+        {
+          id: 'p1',
+          type: 'mcq',
+          badge: 'שאלה 1 • הבנת מושגים',
+          badgeClass: 'bg-slate-100 text-slate-800',
+          prompt: 'איזו מבין הסדרות הבאות היא סדרה חשבונית?',
+          options: [
+            { label: '<span class="math-ltr">1, 4, 9, 16, ...</span>', isCorrect: false, feedback: 'ההפרשים כאן הם 3, 5, 7 — הם גדלים בכל צעד ואינם קבועים.' },
+            { label: '<span class="math-ltr">-8, -3, 2, 7, ...</span>', isCorrect: true, feedback: '<strong>נכון!</strong> ההפרש בין כל שני איברים סמוכים הוא קבוע ושווה ל-<span class="math-ltr">+5</span>.' },
+            { label: '<span class="math-ltr">10, 5, 2.5, 1.25, ...</span>', isCorrect: false, feedback: 'כאן כל איבר הוא חצי מקודמו (סדרה הנדסית), ההפרשים אינם קבועים (<span class="math-ltr">-5, -2.5, ...</span>).' },
+            { label: '<span class="math-ltr">3, -3, 3, -3, ...</span>', isCorrect: false, feedback: 'ההפרשים מתחלפים בין <span class="math-ltr">-6</span> לבין <span class="math-ltr">+6</span>, ולכן אינם קבועים.' }
+          ],
+          hints: [
+            'בדקו בכל סדרה את <span class="math-ltr">a<sub>2</sub> &minus; a<sub>1</sub></span> ואת <span class="math-ltr">a<sub>3</sub> &minus; a<sub>2</sub></span>.',
+            'חפשו את הסדרה שבה עוברים מאיבר לאיבר באמצעות חיבור (או חיסור) של אותו מספר קבוע.'
+          ],
+          solution: 'בסדרה <span class="math-ltr">-8, -3, 2, 7, ...</span> מתקיים: <span class="math-ltr">-3 &minus; (-8) = 5</span>, <span class="math-ltr">2 &minus; (-3) = 5</span>, <span class="math-ltr">7 &minus; 2 = 5</span>. לכן היא חשבונית עם <span class="math-ltr">d = 5</span>.'
+        },
+        {
+          id: 'p2',
+          type: 'numeric',
+          badge: 'שאלה 2 • יישום (מציאת a₁ משני איברים)',
+          badgeClass: 'bg-blue-100 text-blue-800',
+          prompt: 'בסדרה חשבונית נתון כי <span class="math-ltr">a<sub>4</sub> = 17</span> ו-<span class="math-ltr">a<sub>9</sub> = 37</span>. מצאו את האיבר הראשון <span class="math-ltr">a<sub>1</sub></span>.',
+          placeholder: 'הקלידו את ערך a₁',
+          hints: [
+            'כמה קפיצות של <span class="math-ltr">d</span> יש כדי לעבור מ-<span class="math-ltr">a<sub>4</sub></span> אל <span class="math-ltr">a<sub>9</sub></span>? פתרו: <span class="math-ltr">a<sub>9</sub> &minus; a<sub>4</sub> = 5d</span>.',
+            'אחרי שמצאתם <span class="math-ltr">d = 4</span>, הציבו ב-<span class="math-ltr">a<sub>4</sub> = a<sub>1</sub> + 3d = 17</span>.'
+          ],
+          validate: function (v) {
+            if (Math.abs(v - 5) < 1e-6) {
+              return { ok: true, msg: '<strong>מצוין!</strong> <span class="math-ltr">d = 4</span>, ומכאן <span class="math-ltr">a<sub>1</sub> = 17 &minus; 3 &middot; 4 = 5</span>.' };
+            }
+            if (Math.abs(v - 1) < 1e-6) {
+              return { ok: false, msg: 'קרוב! חיסרתם <span class="math-ltr">4d</span> מ-<span class="math-ltr">a<sub>4</sub></span>, אבל מ-<span class="math-ltr">a<sub>1</sub></span> עד <span class="math-ltr">a<sub>4</sub></span> יש רק <strong>3</strong> קפיצות (<span class="math-ltr">a<sub>4</sub> = a<sub>1</sub> + 3d</span>).' };
+            }
+            if (Math.abs(v - 4) < 1e-6) {
+              return { ok: false, msg: '<span class="math-ltr">4</span> הוא ההפרש <span class="math-ltr">d</span>, אך השאלה מבקשת את האיבר הראשון <span class="math-ltr">a<sub>1</sub></span>.' };
+            }
+            return { ok: false, msg: 'בדקו שוב: מצאו תחילה את <span class="math-ltr">d</span> מתוך <span class="math-ltr">37 &minus; 17 = 5d</span>, ואז חזרו אחורה אל <span class="math-ltr">a<sub>1</sub></span>.' };
+          },
+          solution: 'שלב 1 (מציאת <span class="math-ltr">d</span>): <span class="math-ltr">a<sub>9</sub> &minus; a<sub>4</sub> = 5d &rArr; 37 &minus; 17 = 5d &rArr; 5d = 20 &rArr; d = 4</span>.<br>שלב 2 (מציאת <span class="math-ltr">a<sub>1</sub></span>): <span class="math-ltr">a<sub>4</sub> = a<sub>1</sub> + 3d &rArr; 17 = a<sub>1</sub> + 3 &middot; 4 &rArr; a<sub>1</sub> = 5</span>.'
+        },
+        {
+          id: 'p3',
+          type: 'mcq',
+          badge: 'שאלה 3 • זיהוי טעות ונימוק',
+          badgeClass: 'bg-amber-100 text-amber-900',
+          prompt: 'דניאל בדק האם המספר <span class="math-ltr">50</span> מופיע בסדרה <span class="math-ltr">4, 10, 16, ...</span>. הוא פתר את המשוואה <span class="math-ltr">50 = 4 + 6(n &minus; 1)</span> וקיבל <span class="math-ltr">n = 8&#8532;</span>, והסיק: "50 נמצא בין האיבר ה-8 ל-9 ולכן הוא איבר בסדרה". מהי הטעות של דניאל?',
+          options: [
+            { label: 'הוא טעה בהפרש הסדרה (צריך להיות <span class="math-ltr">-6</span>)', isCorrect: false, feedback: 'הסדרה עולה (<span class="math-ltr">4, 10, 16</span>), ולכן <span class="math-ltr">d = 6</span> נכון.' },
+            { label: 'מיקום בסדרה (<span class="math-ltr">n</span>) חייב להיות מספר טבעי שלם; אם <span class="math-ltr">n</span> הוא שבר, 50 אינו איבר בסדרה', isCorrect: true, feedback: '<strong>בדיוק!</strong> סדרה מוגדרת רק עבור אינדקסים שלמים חיוביים. אין "איבר במקום ה-<span class="math-ltr">8&#8532;</span>", ולכן 50 אינו מופיע בסדרה.' },
+            { label: 'הוא היה צריך להציב <span class="math-ltr">n = 50</span> במקום <span class="math-ltr">a<sub>n</sub> = 50</span>', isCorrect: false, feedback: '<span class="math-ltr">50</span> הוא ערך של איבר פוטנציאלי (<span class="math-ltr">a<sub>n</sub></span>), לא מיקום. ההצבה שלו הייתה נכונה.' },
+            { label: 'הוא שכח לחלק ב-2 בסוף המשוואה', isCorrect: false, feedback: 'הפתרון האלגברי <span class="math-ltr">n = 8&#8532;</span> נכון; הטעות היא בפרשנות של התוצאה.' }
+          ],
+          hints: [
+            'בדקו האם המשוואה של דניאל נכונה, או שהבעיה היא במסקנה שלו מהמספר <span class="math-ltr">8&#8532;</span>.',
+            'מהם הערכים המותרים לאינדקס <span class="math-ltr">n</span> בסדרה?'
+          ],
+          solution: 'המשוואה של דניאל נכונה, אך כיוון ש-<span class="math-ltr">n</span> מציין את המיקום הסידורי בסדרה (ראשון, שני, שלישי...), הוא חייב להיות מספר טבעי שלם. תוצאה של שבר פירושה שהמספר <span class="math-ltr">50</span> כלל אינו איבר בסדרה.'
+        },
+        {
+          id: 'p4',
+          type: 'numeric',
+          badge: 'שאלה 4 • חקירה ברמת 472 (איבר שלילי ראשון)',
+          badgeClass: 'bg-indigo-100 text-indigo-800',
+          prompt: 'נתונה הסדרה החשבונית: <span class="math-ltr">47, 43, 39, ...</span>. מצאו מהו <strong>המקום (<span class="math-ltr">n</span>)</strong> של האיבר השלילי הראשון בסדרה.',
+          placeholder: 'הקלידו את המיקום n',
+          hints: [
+            'רשמו ביטוי לאיבר הכללי <span class="math-ltr">a<sub>n</sub> = 47 &minus; 4(n &minus; 1)</span> ובנו אי-שוויון: <span class="math-ltr">a<sub>n</sub> &lt; 0</span>.',
+            'פתרו את אי-השוויון <span class="math-ltr">51 &minus; 4n &lt; 0</span> ומצאו את המספר השלם הראשון שגדול מהתוצאה.'
+          ],
+          validate: function (v) {
+            if (Math.abs(v - 13) < 1e-6) {
+              return { ok: true, msg: '<strong>אלופים!</strong> מתקיים <span class="math-ltr">n &gt; 12.75</span>, לכן המקום השלם הראשון הוא <span class="math-ltr">n = 13</span> (וערכו <span class="math-ltr">a<sub>13</sub> = -1</span>).' };
+            }
+            if (Math.abs(v - (-1)) < 1e-6) {
+              return { ok: false, msg: '<span class="math-ltr">-1</span> הוא <em>הערך</em> של האיבר השלילי הראשון (<span class="math-ltr">a<sub>13</sub></span>), אך השאלה ביקשה את <em>המקום</em> (<span class="math-ltr">n</span>) שלו!' };
+            }
+            if (Math.abs(v - 12) < 1e-6) {
+              return { ok: false, msg: 'בדקו: <span class="math-ltr">a<sub>12</sub> = 47 &minus; 4 &middot; 11 = 3</span>, שהוא עדיין חיובי! אנחנו צריכים <span class="math-ltr">n &gt; 12.75</span>.' };
+            }
+            return { ok: false, msg: 'נסו לפתור <span class="math-ltr">47 &minus; 4(n &minus; 1) &lt; 0</span>. שימו לב ש-<span class="math-ltr">n</span> חייב להיות שלם.' };
+          },
+          solution: 'נתון <span class="math-ltr">a<sub>1</sub> = 47, d = -4</span>. נדרוש <span class="math-ltr">a<sub>n</sub> &lt; 0</span>:<br><span class="math-ltr">47 &minus; 4(n &minus; 1) &lt; 0 &rArr; 51 &minus; 4n &lt; 0 &rArr; 4n &gt; 51 &rArr; n &gt; 12.75</span>.<br>המספר הטבעי השלם הראשון הגדול מ-<span class="math-ltr">12.75</span> הוא <span class="math-ltr">n = 13</span> (ואכן <span class="math-ltr">a<sub>13</sub> = -1</span>).'
+        },
+        {
+          id: 'p5',
+          type: 'numeric',
+          badge: 'שאלה 5 • אתגר 472 (ביטוי כללי ואיברים שליליים)',
+          badgeClass: 'bg-purple-100 text-purple-800',
+          prompt: 'סדרה מוגדרת לכל <span class="math-ltr">n</span> טבעי על ידי הנוסחה <span class="math-ltr">a<sub>n</sub> = 5n &minus; 18</span>. כמה איברים <strong>שליליים</strong> יש בסדרה?',
+          placeholder: 'מספר האיברים השליליים',
+          hints: [
+            'כדי לדעת אילו איברים שליליים, הציבו <span class="math-ltr">5n &minus; 18 &lt; 0</span>.',
+            'פתרו <span class="math-ltr">n &lt; 3.6</span>. אילו מספרים טבעיים חיוביים (<span class="math-ltr">n &ge; 1</span>) מקיימים זאת?'
+          ],
+          validate: function (v) {
+            if (Math.abs(v - 3) < 1e-6) {
+              return { ok: true, msg: '<strong>מעולה!</strong> <span class="math-ltr">n &lt; 3.6</span> נותן <span class="math-ltr">n = 1, 2, 3</span> — כלומר בדיוק 3 איברים שליליים (<span class="math-ltr">-13, -8, -3</span>).' };
+            }
+            if (Math.abs(v - 4) < 1e-6) {
+              return { ok: false, msg: 'בדקו את האיבר הרביעי: <span class="math-ltr">a<sub>4</sub> = 5 &middot; 4 &minus; 18 = +2</span>, והוא כבר חיובי!' };
+            }
+            return { ok: false, msg: 'פתרו את אי-השוויון <span class="math-ltr">5n &minus; 18 &lt; 0</span> וספרו כמה ערכי <span class="math-ltr">n</span> טבעיים (<span class="math-ltr">1, 2, ...</span>) מתאימים.' };
+          },
+          solution: 'נדרוש <span class="math-ltr">a<sub>n</sub> &lt; 0</span>:<br><span class="math-ltr">5n &minus; 18 &lt; 0 &rArr; 5n &lt; 18 &rArr; n &lt; 3.6</span>.<br>כיוון ש-<span class="math-ltr">n</span> הוא מספר טבעי (<span class="math-ltr">n &ge; 1</span>), הערכים המתאימים הם <span class="math-ltr">n = 1, 2, 3</span>. לכן יש <strong>3</strong> איברים שליליים בסדרה.<br>(הערה: ההפרש <span class="math-ltr">a<sub>n+1</sub> &minus; a<sub>n</sub> = 5(n+1) &minus; 18 &minus; (5n &minus; 18) = 5</span> קבוע, ולכן זוהי אכן סדרה חשבונית עולה).'
+        }
+      ];
+
+      const practiceList = document.getElementById('practice-list');
+      practiceQuestions.forEach(function (q) {
+        mountQuestion(practiceList, q);
+      });
+
+      // 5. Persist reflection note safely in localStorage
+      const noteEl = document.getElementById('student-note');
+      try {
+        const saved = localStorage.getItem('arith_seq_472_note');
+        if (saved) noteEl.value = saved;
+        noteEl.addEventListener('input', function () {
+          try { localStorage.setItem('arith_seq_472_note', noteEl.value); } catch (e) {}
+        });
+      } catch (e) {}
+
+      // 6. Highlight active nav pill on scroll
+      const navLinks = document.querySelectorAll('nav a.nav-pill');
+      const sections = Array.from(navLinks).map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', function () {
+        const y = window.scrollY + 140;
+        let activeIdx = 0;
+        sections.forEach(function (sec, i) {
+          if (sec.offsetTop <= y) activeIdx = i;
+        });
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
